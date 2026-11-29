@@ -1,6 +1,6 @@
 ---
-name: verify-site
-description: Drive a production build of joshuabooth.nz in a real browser and prove a change works, and check what visitors see. Use after any change to a page, the header, links, focus or hover, before saying a site change is done.
+name: verify
+description: Drive a production build of joshuabooth.nz in a real browser and prove a change works, and check what visitors see. Use after any change to a page, the header, links, focus, hover or what a shared link shows, before saying a site change is done.
 ---
 
 # Verify joshuabooth.nz
@@ -14,7 +14,7 @@ Playwright through `mise run audit`. Read `features/README.md` for what to check
    switched off until they're redesigned. Never use `all` to judge whether something is ready to ship.
 2. Build: `SITE_FLAGS=none mise run build`. Ready when it prints the route table and exits 0.
 3. Serve on a port of your own, in the background, and keep its PID:
-   `npx serve out -l 4321 & echo $! > /tmp/verify-site.pid`. Ready when `curl -s localhost:4321/sitemap.xml`
+   `npx serve out -l 4321 & echo $! > /tmp/verify.pid`. Ready when `curl -s localhost:4321/sitemap.xml`
    answers.
 
 Rebuild after every source change. The server serves files, so a stale `out/` shows stale work.
@@ -52,10 +52,14 @@ the feature files: roles, `aria-label`, `aria-current`, `aria-pressed` and ids, 
 
 ## Cleanup
 
-`kill $(cat /tmp/verify-site.pid)`. Kill only the server you started, never by process name. Leave
+`kill $(cat /tmp/verify.pid)`. Kill only the server you started, never by process name. Leave
 `audit-output/` and your screenshots.
 
 ## Gotchas
 
 - `SITE_FLAGS` empty asks PostHog. Set it explicitly for verification.
+- Never turn a flag on in PostHog to test something. The live site builds from PostHog's flags, so use `SITE_FLAGS`.
+- If the port is taken, `serve` moves to another one without failing, and the Doctor's `curl` then reaches
+  whatever else is listening there. Check the port first with `lsof -nP -iTCP:4321 -sTCP:LISTEN`, pick another if
+  it's in use, and use that port everywhere.
 - `html` has smooth scrolling. Emulate reduced motion before measuring anything after a scroll.
