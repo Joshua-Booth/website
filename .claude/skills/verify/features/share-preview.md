@@ -8,7 +8,8 @@ image at `/og.png`.
 - `meta-title`: `Joshua Booth` on the home page, and `<Page> · Joshua Booth` elsewhere, in `<title>`, `og:title`
   and `twitter:title`.
 - `meta-description`: the page's description in the meta description, `og:description` and `twitter:description`.
-  The home page's comes from `DESCRIPTION` in `src/shared/config/site.ts`.
+  The home page's comes from `DESCRIPTION` in `src/shared/config/site.ts`, and the others' from `PAGES` in
+  `src/shared/config/pages.ts`.
 - `og-image`: `og:image` and `twitter:image` point at `/og.png`, 1200 × 630, with alt text that describes it.
 
 ## How to get to it (user POV)
@@ -23,8 +24,8 @@ Preconditions: a build served, with the flags you want to check.
   `curl -s localhost:4321/projects | grep -oE '<title>[^<]*</title>|<meta (property|name)="(og|twitter):[^>]*>|<meta name="description"[^>]*>|<link rel="canonical"[^>]*>'`.
   It lists the title, description, canonical, `og:title`, `og:description`, `og:url`, `og:image` with its width,
   height and alt, and the matching `twitter:` tags with `twitter:card` set to `summary_large_image`.
-- **Image.** `curl -s -o "$TMPDIR/website-verify/og.png" localhost:4321/og.png`, then
-  `sips -g pixelWidth -g pixelHeight` on it, and look at the file. It's 1200 × 630, and what's on it matches the alt
+- **Image.** `curl -s --create-dirs -o "${TMPDIR:-/tmp}/website-verify/og.png" localhost:4321/og.png`, then run
+  `file` on it and look at it. `file` prints `PNG image data, 1200 x 630`, and what's on the image matches the alt
   text.
 
 ## Gotchas

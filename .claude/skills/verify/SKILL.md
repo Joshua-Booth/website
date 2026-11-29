@@ -58,8 +58,8 @@ the feature files: roles, `aria-label`, `aria-current`, `aria-pressed` and ids, 
 ## Gotchas
 
 - `SITE_FLAGS` empty asks PostHog. Set it explicitly for verification.
-- Never turn a flag on in PostHog to test something. The live site builds from PostHog's flags, so use `SITE_FLAGS`.
+- Never change a flag in PostHog to test something. The live site builds from PostHog's flags, so use `SITE_FLAGS`.
 - If the port is taken, `serve` moves to another one without failing, and the Doctor's `curl` then reaches
-  whatever else is listening there. Check the port first with `lsof -nP -iTCP:4321 -sTCP:LISTEN`, pick another if
-  it's in use, and use that port everywhere.
+  whatever else is listening there. `--no-port-switching` doesn't stop it. Check the port first with
+  `lsof -nP -iTCP:4321 -sTCP:LISTEN`, pick another if it's in use, and use that port everywhere.
 - `html` has smooth scrolling. Emulate reduced motion before measuring anything after a scroll.
