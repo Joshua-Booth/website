@@ -29,7 +29,8 @@ so a flag flipped in PostHog shows up after the next deploy. Deploy previews ask
 `AUDIT_URL=<the address it prints> mise run audit`. It checks layout at six widths, links, keyboard focus, hover and
 the header's links on every page in the sitemap. Build with `SITE_FLAGS=none` for what's live.
 
-The `verify-site` skill in `.claude/skills/` has the full loop and what to check on each page.
+The `verify` skill in `.claude/skills/` has the full loop and what to check on each page. Keep that name, as
+agent playbooks look for a project skill called `verify`.
 
 ## Analytics
 

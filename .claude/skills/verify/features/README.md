@@ -27,3 +27,4 @@ The maintained source for checking what a visitor sees and does on the site. Rea
 - [Header and in-page links](./header.md): Projects, Work, Contact and where focus goes.
 - [Missing page](./not-found.md): the 404 page and its way back.
 - [Markdown copies](./markdown.md): `index.md`, `projects.md`, `llms.txt` and `llms-full.txt`.
+- [Share preview](./share-preview.md): the title, description and image a shared link shows.
