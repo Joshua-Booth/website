@@ -1,11 +1,11 @@
 # Home
 
-The home page introduces Josh as a design engineer, shows the project tiles with their links, lists his work, and
+The home page introduces Josh as a frontend engineer, shows the project tiles with their links, lists his work, and
 gives the email address with a button that copies it.
 
 ## Sub-features
 
-- `home-intro`: name, "Design engineer, Auckland" and "I design and build interfaces."
+- `home-intro`: name, "Frontend engineer, Auckland" and "I design and build interfaces."
 - `home-tiles`: project tiles in showcase order, each with its picture and links.
 - `home-work`: the work list with roles and years.
 - `home-copy`: Copy address copies the email and says so.
@@ -19,8 +19,8 @@ gives the email address with a button that copies it.
 
 Preconditions: a build, served.
 
-- Intro: load `/`. `h1` reads "Joshua Booth", and the page has "Design engineer, Auckland" and
-  "I design and build interfaces.". `<meta name="description">` says design engineer.
+- Intro: load `/`. `h1` reads "Joshua Booth", and the page has "Frontend engineer, Auckland" and
+  "I design and build interfaces.". `<meta name="description">` says frontend engineer.
 - Tiles: each tile's `img` has `naturalWidth > 0` after scrolling to it. Its links open in a new tab and their
   names end "(opens in a new tab)".
 - Copy: grant `clipboard-read` and `clipboard-write`, click the button named "Copy address", then read the

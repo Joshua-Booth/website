@@ -38,7 +38,7 @@ describe("llmsTxt", () => {
   it("is the exact text with every flag off", () => {
     expect(llmsTxt(ALL_OFF)).toBe(`# Joshua Booth
 
-> Joshua Booth is a design engineer in Auckland. He designs and builds interfaces.
+> Joshua Booth is a frontend engineer in Auckland. He designs and builds interfaces.
 
 Work:
 
