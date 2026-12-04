@@ -2,13 +2,13 @@ export const SITE_URL = "https://joshuabooth.nz";
 export const NAME = "Joshua Booth";
 export const EMAIL = "contact@joshuabooth.nz";
 export const DESCRIPTION =
-  "Joshua Booth is a design engineer in Auckland. He designs and builds interfaces.";
+  "Joshua Booth is a frontend engineer in Auckland. He designs and builds interfaces.";
 
 /** How the home page introduces Josh. */
 export const INTRO = {
-  role: "Design engineer, Auckland",
+  role: "Frontend engineer, Auckland",
   line: "I design and build interfaces.",
-  jobTitle: "Design engineer",
+  jobTitle: "Frontend engineer",
 } as const;
 
 export const LOCALE = { lang: "en-NZ", og: "en_NZ" } as const;

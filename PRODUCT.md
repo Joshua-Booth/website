@@ -25,7 +25,7 @@ source code) or gets in touch by email, LinkedIn or GitHub.
 
 ## Positioning
 
-The work is the evidence. Joshua is a design engineer: he designs in Figma and builds what he designs. The site
+The work is the evidence. Joshua is a frontend engineer who designs in Figma and builds what he designs. The site
 stays quiet, white and plain so the projects' own pictures and links carry it. It's built carefully, it works without
 script, and the source is public.
 
@@ -67,7 +67,7 @@ Constraints:
 ## Brand Commitments
 
 - **Name and contact:** Joshua Booth, joshuabooth.nz, contact@joshuabooth.nz.
-- **Current introduction:** "Design engineer, Auckland. I design and build interfaces."
+- **Current introduction:** "Frontend engineer, Auckland. I design and build interfaces."
 - **Voice:** first person, plain and sincere. One small, concrete claim per line, warm and direct. No wordplay, no
   punchlines, no smugness.
 - **Assets:** the jb mark in the icons in `public/` (`icon.svg`, `favicon.ico`, `apple-icon.png`) and the Open Graph

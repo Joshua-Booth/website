@@ -27,7 +27,7 @@ async function markdownRoute(
 
 const INDEX_OFF = `# Joshua Booth
 
-**Design engineer, Auckland.** I design and build interfaces.
+**Frontend engineer, Auckland.** I design and build interfaces.
 
 ## Work
 
@@ -56,7 +56,7 @@ const INDEX_OFF = `# Joshua Booth
 
 const INDEX_ON = `# Joshua Booth
 
-**Design engineer, Auckland.** I design and build interfaces.
+**Frontend engineer, Auckland.** I design and build interfaces.
 
 ## Work
 

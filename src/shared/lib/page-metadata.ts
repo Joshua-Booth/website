@@ -10,7 +10,7 @@ const CARD = {
   url: "/og.png",
   width: 1200,
   height: 630,
-  alt: "Joshua Booth in large black type on white, with Design engineer, Auckland below and the jb mark above.",
+  alt: "Joshua Booth in large black type on white, with Frontend engineer, Auckland below and the jb mark above.",
 };
 
 /**

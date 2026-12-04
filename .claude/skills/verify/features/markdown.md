@@ -1,7 +1,7 @@
 # Markdown copies
 
 Every page has a Markdown copy for agents and readers, plus `llms.txt` and `llms-full.txt`. They
-introduce a design engineer and list the showcase projects.
+introduce a frontend engineer and list the showcase projects.
 
 ## Sub-features
 
@@ -17,7 +17,7 @@ introduce a design engineer and list the showcase projects.
 
 Preconditions: a build served, with the flags you want to check.
 
-- `curl -s localhost:4321/index.md | head -3` shows "**Design engineer, Auckland.** I design and build interfaces."
+- `curl -s localhost:4321/index.md | head -3` shows "**Frontend engineer, Auckland.** I design and build interfaces."
 - `curl -s localhost:4321/llms.txt` has no "AI-native", and every page under Pages answers 200.
 
 ## Gotchas
