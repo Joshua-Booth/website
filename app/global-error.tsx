@@ -34,7 +34,7 @@ export default function GlobalError({
         <h1 style={{ fontSize: "40px", fontWeight: 500, margin: 0 }}>
           Something went wrong
         </h1>
-        <p style={{ fontSize: "18px", color: "#55575d" }}>
+        <p style={{ fontSize: "18px", color: "#424448" }}>
           This page hit an error while loading. It&apos;s most likely a one-off,
           so try again.
         </p>
@@ -44,7 +44,7 @@ export default function GlobalError({
           </button>{" "}
           <Link href="/">Go to the home page</Link>
         </p>
-        <p style={{ fontSize: "16px", color: "#55575d" }}>
+        <p style={{ fontSize: "16px", color: "#424448" }}>
           If it keeps happening, email me at{" "}
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
         </p>
