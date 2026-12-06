@@ -2,5 +2,18 @@
   "attribution": {
     "pr": "",
     "sessionUrl": false
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx renderlint hook",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
   }
 }

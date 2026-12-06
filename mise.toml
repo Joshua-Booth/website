@@ -99,6 +99,10 @@ description = "Run the overlap, navigation and hover audits against AUDIT_URL, t
 alias = "a"
 run = "node scripts/audit/run.ts"
 
+[tasks."lint:ui"]
+description = "Check the rendered pages for contrast, overflow and layout problems with renderlint"
+run = "renderlint"
+
 [tasks."audit:deps"]
 description = "Check dependencies for high-severity security advisories"
 alias = "ad"
