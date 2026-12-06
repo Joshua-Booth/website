@@ -45,3 +45,25 @@ PostHog starts only on `joshuabooth.nz`, so local builds, audits and deploy prev
 - Commits on a branch get a short body with context. PRs are squash-merged, so the default branch gets one subject-only commit.
 
 <!-- git-workflow:end -->
+
+<!-- renderlint:start -->
+
+## UI checks
+
+renderlint renders pages in Chromium at 375, 768 and 1280 and reports low contrast, overflow, overlap, clipped
+text, small tap targets and missing focus styles, each with the component that renders it. `renderlint.config.json`
+points it at the dev server on port 3000, and it starts `next dev` when nothing is running there.
+
+- After a UI change, run `mise run lint:ui` and fix every error before saying the work is done. The Stop hook in
+  `.claude/settings.json` runs it for you when UI files have changed, and keeps the turn going while errors remain,
+  up to four times.
+- Fix the cause. Don't hide overflow, shrink text or lighten colours to get past a rule.
+- If a finding is on purpose, mark the element with `data-renderlint-ignore="<rule>"` and
+  `data-renderlint-reason="…"`. Use it rarely.
+- Warnings don't fail the run. The work list's long-word `fragile-layout` warning is expected, as company names are
+  fixed.
+- Annotated screenshots go to `.renderlint/screens/`, and `npx renderlint explain <rule>` describes a rule. The
+  `renderlint-fix` skill in `.claude/skills/` covers fixes rule by rule.
+- It doesn't replace `mise run audit`, which checks hover, focus and navigation on a production build.
+
+<!-- renderlint:end -->

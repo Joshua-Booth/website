@@ -37,7 +37,9 @@ const styles = stylex.create({
     marginTop: "56px",
     marginInline: 0,
     marginBottom: "32px",
-    fontSize: "clamp(44px, 10cqw, 150px)",
+    // The floor shrinks below about 367px, so a long word like PROTOCOL still
+    // fits a 320px phone
+    fontSize: "clamp(min(44px, 12cqw), 10cqw, 150px)",
     lineHeight: 0.86,
     letterSpacing: "-0.02em",
   },
