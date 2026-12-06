@@ -5,7 +5,7 @@ colors:
   ground: "#fff"
   ink: "#0e0e10"
   soft: "#55575d"
-  faint: "#8a8c92"
+  faint: "#74767b"
   rule: "#e4e4e7"
   invert-bg: "#0e0e10"
   invert-ink: "#fff"
@@ -99,10 +99,12 @@ The site has one light look. Source: `src/shared/ui/tokens.stylex.ts` (`colors`)
 | Canvas       | `ground`                | `#fff`            | The page, the html element and the theme colour             |
 | Text         | `ink`                   | `#0e0e10`         | Headings, names, the intro, links and focus rings           |
 | Muted text   | `soft`                  | `#55575d`         | Descriptions, nav links, roles, and a dark pill's hover     |
-| Quieter text | `faint`                 | `#8a8c92`         | Tags, years, small tile lines, earlier roles and the footer |
+| Quieter text | `faint`                 | `#74767b`         | Tags, years, small tile lines, earlier roles and the footer |
 | Rule         | `rule`                  | `#e4e4e7`         | Hairlines under labels, the hero, each job and the footer   |
 | Action       | `invertBg`, `invertInk` | `#0e0e10`, `#fff` | The Copy address button and text selection                  |
 | Mat          | `mat`                   | `#f3f3f1`         | The ground a project's picture sits on                      |
+
+`faint` is the lightest grey of its hue that passes WCAG AA for body text on white: 4.55:1 against the 4.5:1 it needs. Don't make it lighter, and don't set it on `mat`, where it drops to 4.09:1.
 
 A filter chip at rest has a 1px `#d4d4d8` border, from `src/pages/projects/ui/project-list.tsx`.
 
