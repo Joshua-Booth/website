@@ -6,7 +6,7 @@ export const colors = stylex.defineVars({
   ground: "#fff",
   ink: "#0e0e10",
   soft: "#55575d",
-  faint: "#8a8c92",
+  faint: "#74767b",
   rule: "#e4e4e7",
   invertBg: "#0e0e10",
   invertInk: "#fff",
