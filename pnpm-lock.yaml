@@ -251,6 +251,9 @@ importers:
       '@vitest/browser-playwright':
         specifier: 5.1.2
         version: 5.1.2(playwright@1.65.1)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
+      '@yitec/renderlint':
+        specifier: ^0.2.0
+        version: 0.2.0
       cspell:
         specifier: ^10.5.2
         version: 10.5.2
@@ -2670,6 +2673,11 @@ packages:
 
   '@webcontainer/env@1.1.1':
     resolution: {integrity: sha512-6aN99yL695Hi9SuIk1oC88l9o0gmxL1nGWWQ/kNy81HigJ0FoaoTXpytCj6ItzgyCEwA9kF1wixsTuv5cjsgng==}
+
+  '@yitec/renderlint@0.2.0':
+    resolution: {integrity: sha512-De8+uNt8jHJYxEWOSVfxfQmhRnedDReVYgdo9wlzSU3S9h0AG4XjgtMhHOS/o7b2xtTXlfq50N9nXwt4fHejEw==}
+    engines: {node: '>=18.17'}
+    hasBin: true
 
   '@zeit/schemas@2.36.0':
     resolution: {integrity: sha512-7kjMwcChYEzMKjeex9ZFXkt1AyNov9R5HZtjBKVsmVpw7pa7ZtlCGvCBC2vnnXctaYN+aRI61HjIqeetZW5ROg==}
@@ -6982,6 +6990,11 @@ snapshots:
       tinyrainbow: 3.2.0
 
   '@webcontainer/env@1.1.1': {}
+
+  '@yitec/renderlint@0.2.0':
+    dependencies:
+      playwright: 1.65.1
+      pngjs: 7.0.0
 
   '@zeit/schemas@2.36.0': {}
 

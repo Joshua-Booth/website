@@ -1,0 +1,15 @@
+{
+  "url": "http://localhost:3000",
+  "serve": "SITE_FLAGS=all pnpm exec next dev",
+  "pages": ["/", "/work/pcos-protocol"],
+  "routes": false,
+  "viewports": [375, 768, 1280],
+  "rules": {},
+  "ignore": [
+    {
+      "rule": "page-error",
+      "page": "/work/pcos-protocol",
+      "message": "HTTP 404"
+    }
+  ]
+}
