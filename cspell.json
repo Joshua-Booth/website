@@ -29,7 +29,8 @@
     "**/audit-output/**",
     "**/pnpm-lock.yaml",
     "**/*.tsbuildinfo",
-    "tools/oxlint/anti-slop/**"
+    "tools/oxlint/anti-slop/**",
+    ".claude/skills/renderlint-fix/**"
   ],
   "words": [
     "Realive",
@@ -53,6 +54,7 @@
     "posthog",
     "precomposed",
     "relayout",
+    "renderlint",
     "sonarjs",
     "steiger",
     "stylex",
@@ -62,7 +64,8 @@
     "typegen",
     "undos",
     "unstub",
-    "wdth"
+    "wdth",
+    "yitec"
   ],
   "ignoreRegExpList": ["phc_\\w+"]
 }

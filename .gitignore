@@ -13,6 +13,7 @@ pnpm-debug.log*
 # test and audit output
 coverage/
 audit-output/
+.renderlint/
 
 # environment variables
 .env*
