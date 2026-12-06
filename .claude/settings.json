@@ -9,7 +9,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "npx renderlint hook",
+            "command": "pnpm exec renderlint hook",
             "timeout": 600
           }
         ]

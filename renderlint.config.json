@@ -3,8 +3,13 @@
   "serve": "SITE_FLAGS=all pnpm exec next dev",
   "pages": ["/", "/work/pcos-protocol"],
   "routes": false,
-  "exclude": ["/*.md", "/**/*.md"],
   "viewports": [375, 768, 1280],
   "rules": {},
-  "ignore": []
+  "ignore": [
+    {
+      "rule": "page-error",
+      "page": "/work/pcos-protocol",
+      "message": "HTTP 404"
+    }
+  ]
 }

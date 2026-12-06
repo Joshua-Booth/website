@@ -52,7 +52,10 @@ PostHog starts only on `joshuabooth.nz`, so local builds, audits and deploy prev
 
 renderlint renders pages in Chromium at 375, 768 and 1280 and reports low contrast, overflow, overlap, clipped
 text, small tap targets and missing focus styles, each with the component that renders it. `renderlint.config.json`
-points it at the dev server on port 3000, and it starts `next dev` when nothing is running there.
+points it at the dev server on port 3000, and it starts `next dev` with every flag on when nothing is running there.
+If your own dev server is already up, it checks that one instead, so start it with `SITE_FLAGS=all` to have the case
+studies checked. Nothing links to the PCOS case study, so the config lists it, and a 404 there is ignored for when its
+flag is off.
 
 - After a UI change, run `mise run lint:ui` and fix every error before saying the work is done. The Stop hook in
   `.claude/settings.json` runs it for you when UI files have changed, and keeps the turn going while errors remain,
