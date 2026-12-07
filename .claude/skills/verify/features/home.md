@@ -8,7 +8,7 @@ gives the email address with a button that copies it.
 - `home-intro`: name, "Frontend engineer, Auckland" and "I design and build interfaces."
 - `home-tiles`: project tiles in showcase order, each with its picture and links.
 - `home-work`: the work list with roles and years.
-- `home-copy`: Copy address copies the email and says so.
+- `home-copy`: Copy email copies the email and says so.
 
 ## How to get to it (user POV)
 
@@ -23,7 +23,7 @@ Preconditions: a build, served.
   "I design and build interfaces.". `<meta name="description">` says frontend engineer.
 - Tiles: each tile's `img` has `naturalWidth > 0` after scrolling to it. Its links open in a new tab and their
   names end "(opens in a new tab)".
-- Copy: grant `clipboard-read` and `clipboard-write`, click the button named "Copy address", then read the
+- Copy: grant `clipboard-read` and `clipboard-write`, click the button named "Copy email", then read the
   clipboard. It holds the address and the button shows "Copied".
 - Run `mise run audit` for layout, focus and hover across widths.
 
