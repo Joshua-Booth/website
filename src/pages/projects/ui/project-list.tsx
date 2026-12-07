@@ -109,7 +109,7 @@ export function ProjectList() {
       {anySmall && (
         <>
           <h2 {...stylex.props(styles.label, !anyBig && styles.labelFirst)}>
-            Designs, games and tools
+            Designs and tools
           </h2>
           <SmallTiles>
             {SMALL_PROJECTS.map((project) => (

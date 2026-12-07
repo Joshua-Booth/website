@@ -179,6 +179,21 @@ export const BIG_PROJECTS: readonly BigProject[] = [
       "A white sports car on a city street, with the speedometer at 56 KPH."
     ),
   },
+  {
+    name: "Extreme Pong",
+    kind: "games",
+    tag: OPEN_SOURCE,
+    about:
+      "Pong against the computer, with a few twists. Made in Unity as a team course project in 2019.",
+    links: [
+      { label: "Play the game", href: LINKS.extremePong, computerOnly: true },
+      { label: "View the code", href: LINKS.extremePongRepo },
+    ],
+    picture: big(
+      "extreme-pong",
+      "A game of Pong against the computer, with the high score at the top."
+    ),
+  },
 ];
 
 const APP_DESIGN = "App design";
@@ -265,14 +280,6 @@ export const SMALL_PROJECTS: readonly SmallProject[] = [
     when: "2019",
     what: APP_DESIGN,
     picture: small("tech-shop", "A shop app's headphones page and cart."),
-  },
-  {
-    name: "Extreme Pong",
-    kind: "games",
-    when: "2019",
-    what: "Unity game, team project",
-    code: LINKS.extremePongRepo,
-    picture: small("extreme-pong", "A game of Pong with a high score."),
   },
   {
     name: "price-finder",

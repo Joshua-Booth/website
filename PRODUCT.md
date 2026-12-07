@@ -45,7 +45,7 @@ Pages:
 
 - **Home:** the name and intro, Projects (the big project tiles), Work and Contact. Contact has the email address, a
   copy button, LinkedIn and GitHub.
-- **Projects** (`/projects`): every project, big tiles first, then smaller designs, games and tools, with filter chips
+- **Projects** (`/projects`): every project, big tiles first, then smaller designs and tools, with filter chips
   for Apps, Designs, Games and Tools.
 - **PCOS Protocol** (`/work/pcos-protocol`, flagged): case study of a course app for a nutrition business.
 - **How this site is built** (`/writing/this-site`, flagged): how the site is built. It still describes the old
