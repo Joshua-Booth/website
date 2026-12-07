@@ -57,6 +57,20 @@ const OPEN_SOURCE = "Open source";
 
 export const BIG_PROJECTS: readonly BigProject[] = [
   {
+    name: "Frontend Craft",
+    kind: "apps",
+    tag: "Invite only",
+    about:
+      "A course on everything I know about frontend work in production: architecture, testing, performance, and the developer and agent experience around them.",
+    links: [],
+    picture: big(
+      "frontend-craft",
+      "A Frontend Craft lesson on setting up Feature-Sliced Design in Next.js, headed by its sheet's title block, and the course's landing page on a phone.",
+      true
+    ),
+    wide: true,
+  },
+  {
     name: "creact",
     kind: "tools",
     tag: OPEN_SOURCE,

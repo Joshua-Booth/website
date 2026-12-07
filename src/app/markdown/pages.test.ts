@@ -37,6 +37,7 @@ const INDEX_OFF = `# Joshua Booth
 
 ## Projects
 
+- **Frontend Craft**: A course on everything I know about frontend work in production: architecture, testing, performance, and the developer and agent experience around them.
 - **creact**: A React app template, and a CLI that starts a new app from it with linting, tests, git hooks and the coding-agent setup already in place. [View on npm](https://www.npmjs.com/package/create-creact), [View the code](https://github.com/Joshua-Booth/creact).
 - **Recipes**: A recipe app for browsing by course, searching, and adding your own recipes. [Visit the site](https://jb-recipes.netlify.app), [Try the demo](https://jb-recipes-app.netlify.app).
 - **Tax Calculator**: Works out your New Zealand take-home pay after tax, ACC, KiwiSaver and student loan. [Open the app](https://calculatetax.netlify.app), [View the code](https://github.com/Joshua-Booth/calculate-tax).
@@ -66,6 +67,7 @@ const INDEX_ON = `# Joshua Booth
 
 ## Projects
 
+- **Frontend Craft**: A course on everything I know about frontend work in production: architecture, testing, performance, and the developer and agent experience around them.
 - **creact**: A React app template, and a CLI that starts a new app from it with linting, tests, git hooks and the coding-agent setup already in place. [View on npm](https://www.npmjs.com/package/create-creact), [View the code](https://github.com/Joshua-Booth/creact).
 - **Recipes**: A recipe app for browsing by course, searching, and adding your own recipes. [Visit the site](https://jb-recipes.netlify.app), [Try the demo](https://jb-recipes-app.netlify.app).
 - **Tax Calculator**: Works out your New Zealand take-home pay after tax, ACC, KiwiSaver and student loan. [Open the app](https://calculatetax.netlify.app), [View the code](https://github.com/Joshua-Booth/calculate-tax).
