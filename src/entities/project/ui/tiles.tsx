@@ -119,6 +119,17 @@ const styles = stylex.create({
     rowGap: "8px",
     marginTop: "14px",
   },
+  notOnPhone: {
+    display: { default: null, [breakpoints.narrow]: "none" },
+  },
+  // Stands in for a link that only works on a computer, so a phone gets a
+  // plain line, not a link that won't work
+  phoneNote: {
+    display: { default: "none", [breakpoints.narrow]: "inline" },
+    fontSize: "15px",
+    lineHeight: 1.5,
+    color: colors.faint,
+  },
 });
 
 export const textLink = stylex.create({
@@ -133,18 +144,27 @@ export const textLink = stylex.create({
   },
 });
 
-function OutLink({ href, label }: ShowcaseLink) {
+function OutLink({ href, label, computerOnly = false }: ShowcaseLink) {
   const mail = href.startsWith("mailto:");
 
-  return (
+  const link = (
     <a
       href={href}
       target={mail ? undefined : "_blank"}
-      {...stylex.props(textLink.link)}
+      {...stylex.props(textLink.link, computerOnly && styles.notOnPhone)}
     >
       {label}
       {!mail && <NewTabNote />}
     </a>
+  );
+
+  if (!computerOnly) return link;
+
+  return (
+    <>
+      {link}
+      <span {...stylex.props(styles.phoneNote)}>Plays on a computer</span>
+    </>
   );
 }
 

@@ -174,7 +174,7 @@ From `src/widgets/site-header/ui/site-header.tsx`. Away from home, the name sits
 
 From `src/entities/project/ui/tiles.tsx`, with the projects in `src/entities/project/model/showcase.ts`.
 
-- **Big tile**: the picture on a mat, then the name with a quiet tag beside it (like "Open source"), a 16px line about it in `soft`, and underlined text links.
+- **Big tile**: the picture on a mat, then the name with a quiet tag beside it (like "Open source"), a 16px line about it in `soft`, and underlined text links. A link that only works on a computer, like a Unity game's, becomes "Plays on a computer" in `faint` at narrow widths.
 - **Small tile**: the picture on a small mat, the name with its year, one 13px line in `faint`, and an optional "View the code" link.
 
 Tile pictures are exported from the Figma mats at 2x (big tiles 756px wide, small ones 570px) into `public/projects/` as WebP. A wide big tile keeps its height when it drops to one column and loses its sides.

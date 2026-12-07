@@ -6,6 +6,8 @@ export type ProjectKind = "apps" | "designs" | "games" | "tools";
 export interface ShowcaseLink {
   label: string;
   href: string;
+  /** It only works on a computer, so a phone shows a note instead. */
+  computerOnly?: boolean;
 }
 
 interface Picture {
@@ -150,6 +152,33 @@ export const BIG_PROJECTS: readonly BigProject[] = [
       "Two Ticks' chart of the House after the 2026 election: 130 seats, 66 to govern."
     ),
   },
+  {
+    name: "Timer",
+    kind: "apps",
+    tag: OPEN_SOURCE,
+    about:
+      "A countdown timer and stopwatch, built from one of my 2020 app designs.",
+    links: [
+      { label: "Open the app", href: LINKS.timer },
+      { label: "View the code", href: LINKS.timerRepo },
+    ],
+    picture: big("timer", "Timer on a phone, counting down with 06 : 29 left."),
+  },
+  {
+    name: "Just Drive",
+    kind: "games",
+    tag: OPEN_SOURCE,
+    about:
+      "A driving game where you can't slow down. Made in Unity as a course project in 2019.",
+    links: [
+      { label: "Play the game", href: LINKS.justDrive, computerOnly: true },
+      { label: "View the code", href: LINKS.justDriveRepo },
+    ],
+    picture: big(
+      "just-drive",
+      "A white sports car on a city street, with the speedometer at 56 KPH."
+    ),
+  },
 ];
 
 const APP_DESIGN = "App design";
@@ -229,21 +258,6 @@ export const SMALL_PROJECTS: readonly SmallProject[] = [
     when: "2020",
     what: APP_DESIGN,
     picture: small("social", "A social app's profile and settings screens."),
-  },
-  {
-    name: "Timer",
-    kind: "designs",
-    when: "2020",
-    what: APP_DESIGN,
-    picture: small("timer", "A timer app counting down."),
-  },
-  {
-    name: "Just Drive",
-    kind: "games",
-    when: "2019",
-    what: "Unity game",
-    code: LINKS.justDriveRepo,
-    picture: small("just-drive", "A sports car driving down a city street."),
   },
   {
     name: "Tech shop",
