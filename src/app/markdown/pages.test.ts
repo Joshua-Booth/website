@@ -46,6 +46,7 @@ const INDEX_OFF = `# Joshua Booth
 - **Two Ticks**: A visual explainer of how split votes created overhang seats in New Zealand's 2026 election. [Open the app](https://twoticks.netlify.app).
 - **Timer**: A countdown timer and stopwatch, built from one of my 2020 app designs. [Open the app](https://jb-countdown-timer.netlify.app), [View the code](https://github.com/Joshua-Booth/countdown-timer).
 - **Just Drive**: A driving game where you can't slow down. Made in Unity as a course project in 2019. [Play the game](https://just-drive.joshuabooth.workers.dev), [View the code](https://github.com/Joshua-Booth/just-drive).
+- **Extreme Pong**: Pong against the computer, with a few twists. Made in Unity as a team course project in 2019. [Play the game](https://extreme-pong.joshuabooth.workers.dev), [View the code](https://github.com/Joshua-Booth/extreme-pong).
 
 [All projects](https://joshuabooth.nz/projects.md)
 
@@ -77,6 +78,7 @@ const INDEX_ON = `# Joshua Booth
 - **Two Ticks**: A visual explainer of how split votes created overhang seats in New Zealand's 2026 election. [Open the app](https://twoticks.netlify.app).
 - **Timer**: A countdown timer and stopwatch, built from one of my 2020 app designs. [Open the app](https://jb-countdown-timer.netlify.app), [View the code](https://github.com/Joshua-Booth/countdown-timer).
 - **Just Drive**: A driving game where you can't slow down. Made in Unity as a course project in 2019. [Play the game](https://just-drive.joshuabooth.workers.dev), [View the code](https://github.com/Joshua-Booth/just-drive).
+- **Extreme Pong**: Pong against the computer, with a few twists. Made in Unity as a team course project in 2019. [Play the game](https://extreme-pong.joshuabooth.workers.dev), [View the code](https://github.com/Joshua-Booth/extreme-pong).
 
 [All projects](https://joshuabooth.nz/projects.md)
 

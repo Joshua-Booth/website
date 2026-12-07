@@ -8,7 +8,7 @@ export function projectsMarkdown(): string {
   return [
     ...BIG_PROJECTS.map((p) => `- ${showcaseLine(p)}`),
     "",
-    "## Designs, games and tools",
+    "## Designs and tools",
     "",
     ...SMALL_PROJECTS.map((p) => `- ${showcaseLine(p)}`),
   ].join("\n");

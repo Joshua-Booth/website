@@ -31,6 +31,7 @@ export const LINKS = {
   timer: "https://jb-countdown-timer.netlify.app",
   timerRepo: "https://github.com/Joshua-Booth/countdown-timer",
   justDrive: "https://just-drive.joshuabooth.workers.dev",
+  extremePong: "https://extreme-pong.joshuabooth.workers.dev",
   priceFinderRepo: "https://github.com/Joshua-Booth/price-finder",
   docxDiaryRepo: "https://github.com/Joshua-Booth/docx-diary",
   textCryptographyRepo: "https://github.com/Joshua-Booth/text-cryptography",
