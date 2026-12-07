@@ -176,7 +176,7 @@ export const BIG_PROJECTS: readonly BigProject[] = [
     ],
     picture: big(
       "just-drive",
-      "A white sports car on a city street, with the speedometer at 56 KPH."
+      "A white sports car on a city street, with the speedometer at 58 KPH."
     ),
   },
   {
