@@ -47,7 +47,7 @@ Default.test(
 
     await expect(region).toHaveTextContent("");
 
-    await userEvent.click(canvas.getByRole("button", { name: "Copy address" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Copy email" }));
 
     await waitFor(() => expect(region).toHaveTextContent("Copied"));
 
@@ -61,7 +61,7 @@ Default.test(
   "a repeat press inside the reset stays silent",
   async ({ canvas, canvasElement, userEvent }) => {
     const region = liveRegion(canvasElement);
-    const button = canvas.getByRole("button", { name: "Copy address" });
+    const button = canvas.getByRole("button", { name: "Copy email" });
 
     await userEvent.click(button);
     await waitFor(() => expect(region).toHaveTextContent("Copied"));
@@ -95,7 +95,7 @@ Default.test(
       ),
   },
   async ({ canvas, canvasElement, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Copy address" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Copy email" }));
 
     await waitFor(() =>
       expect(liveRegion(canvasElement)).toHaveTextContent("Selected")

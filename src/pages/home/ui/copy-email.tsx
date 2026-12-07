@@ -44,7 +44,7 @@ const styles = stylex.create({
  * mail app set up.
  */
 export function CopyEmail({ addressId }: { addressId: string }) {
-  const [label, setLabel] = useState<CopyLabel>("Copy address");
+  const [label, setLabel] = useState<CopyLabel>("Copy email");
   const [announcement, setAnnouncement] = useState("");
   const reset = useRef(0);
 
@@ -83,7 +83,7 @@ export function CopyEmail({ addressId }: { addressId: string }) {
     clearTimeout(reset.current);
 
     reset.current = window.setTimeout(() => {
-      setLabel("Copy address");
+      setLabel("Copy email");
       setAnnouncement("");
     }, COPY_RESET_MS);
   }
