@@ -23,6 +23,7 @@ async function startPostHog() {
 if (location.hostname === new URL(SITE_URL).hostname) {
   const start = () => void startPostHog();
 
+  // eslint-disable-next-line baseline-js/use-baseline -- falls back to the timeout below
   if ("requestIdleCallback" in window) requestIdleCallback(start);
   else setTimeout(start, 1500);
 }
