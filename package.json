@@ -58,8 +58,8 @@
     "serve": "^14.2.8",
     "steiger": "^0.10.0",
     "storybook": "11.0.2",
-    "stylelint": "^17.16.0",
-    "stylelint-config-standard": "^40.0.0",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
