@@ -92,7 +92,7 @@ The Figma file holds the source mocks: the home page, the Projects page, the 404
 
 ## Colours
 
-The site has one light look. Source: `src/shared/ui/tokens.stylex.ts` (`colors`). `src/app/styles/global.css` holds copies of `ink` and `ground` for selection and focus, which StyleX can't target, so change both together.
+The site has one light look. Source: `src/shared/ui/tokens.stylex.ts` (`colors`). `src/app/styles/global.css` holds copies of `invertBg` and `invertInk` for selection and of `ink` for the focus ring, which StyleX can't target, so change both together.
 
 | Role         | Token                   | Value             | Where                                                       |
 | ------------ | ----------------------- | ----------------- | ----------------------------------------------------------- |
@@ -148,6 +148,7 @@ Source: `src/shared/ui/tokens.stylex.ts` (`space`, `sizes`, `breakpoints`) and e
 There's no spacing scale token. The recurring steps:
 
 - Page titles and the home hero start 96px below the header, 56px narrow.
+- On the 404 and error pages, the links or buttons under the lead sit 28px below it, 20px narrow, from `pageHead` in `src/shared/ui/page-head.ts`.
 - Sections are 120px apart, 80px narrow. The first is 64px below the hero.
 - A section label has 12px under its text, a hairline, then 32px to its content, from `SectionLabel` in `src/shared/ui/section-label.tsx`. Its `tight` prop drops the 32px for content that sets its own space, like the work list.
 - Big tiles: three columns, two at mid, one narrow, with 33px between columns and 56px between rows (48px narrow). A wide tile spans two.

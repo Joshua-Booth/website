@@ -11,15 +11,13 @@ import { button } from "@/shared/ui/button";
 import { Main } from "@/shared/ui/page-frame";
 import { pageHead } from "@/shared/ui/page-head";
 import { textLink } from "@/shared/ui/text-link";
-import { breakpoints } from "@/shared/ui/tokens.stylex";
 
 const styles = stylex.create({
-  actions: {
+  row: {
     display: "flex",
     flexWrap: "wrap",
     alignItems: "center",
     gap: "24px",
-    marginTop: { default: "28px", [breakpoints.narrow]: "20px" },
   },
 });
 
@@ -34,7 +32,7 @@ export function ErrorPage({ retry }: { retry: () => void }) {
           This page hit an error while loading. It&apos;s most likely a one-off,
           so try again.
         </p>
-        <div {...stylex.props(styles.actions)}>
+        <div {...stylex.props(pageHead.actions, styles.row)}>
           <button type="button" onClick={retry} {...stylex.props(button.dark)}>
             Try again
           </button>
