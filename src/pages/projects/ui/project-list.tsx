@@ -19,6 +19,7 @@ import {
 
 import { SectionLabel } from "@/shared/ui/section-label";
 import { breakpoints, colors } from "@/shared/ui/tokens.stylex";
+import { visuallyHidden } from "@/shared/ui/visually-hidden";
 
 type Filter = "all" | ProjectKind;
 
@@ -87,17 +88,24 @@ export function ProjectList() {
         ))}
       </div>
 
+      {/* The big tiles' heading is for screen readers, so the page's outline
+          goes Projects, Main projects, then Designs and tools */}
       {anyBig && (
-        <BigTiles>
-          {BIG_PROJECTS.map((project, i) => (
-            <BigTile
-              key={project.name}
-              project={project}
-              hidden={!shows(project.kind)}
-              eager={i < 2}
-            />
-          ))}
-        </BigTiles>
+        <section aria-labelledby="main-projects">
+          <h2 id="main-projects" {...stylex.props(visuallyHidden.text)}>
+            Main projects
+          </h2>
+          <BigTiles>
+            {BIG_PROJECTS.map((project, i) => (
+              <BigTile
+                key={project.name}
+                project={project}
+                hidden={!shows(project.kind)}
+                eager={i < 2}
+              />
+            ))}
+          </BigTiles>
+        </section>
       )}
 
       {anySmall && (
