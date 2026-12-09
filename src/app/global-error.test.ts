@@ -14,7 +14,7 @@ describe("the global error page", () => {
     expect(html.match(/<main\b/g)).toHaveLength(1);
 
     expect(html).toMatch(
-      /<main>[\s\S]*Something went wrong[\s\S]*Try again[\s\S]*mailto:[\s\S]*<\/main>/
+      /<main\b[^>]*>[\s\S]*Something went wrong[\s\S]*Try again[\s\S]*mailto:[\s\S]*<\/main>/
     );
   });
 });
