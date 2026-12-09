@@ -9,6 +9,7 @@ import { SiteHeader } from "@/widgets/site-header/ui/site-header";
 import { textLink } from "@/entities/project/ui/tiles";
 
 import { EMAIL } from "@/shared/config/site";
+import { button } from "@/shared/ui/button";
 import { breakpoints, colors } from "@/shared/ui/tokens.stylex";
 
 const styles = stylex.create({
@@ -44,19 +45,6 @@ const styles = stylex.create({
     gap: "24px",
     marginTop: { default: "28px", [breakpoints.narrow]: "20px" },
   },
-  retry: {
-    paddingBlock: "7px",
-    paddingInline: "12px",
-    borderWidth: 0,
-    borderRadius: "999px",
-    backgroundColor: { default: colors.ink, ":hover": colors.soft },
-    color: colors.ground,
-    fontFamily: "inherit",
-    fontSize: "15px",
-    fontWeight: 500,
-    lineHeight: 1,
-    cursor: "pointer",
-  },
   note: {
     maxWidth: "620px",
     marginTop: { default: "32px", [breakpoints.narrow]: "24px" },
@@ -80,7 +68,7 @@ export function ErrorPage({ retry }: { retry: () => void }) {
           so try again.
         </p>
         <div {...stylex.props(styles.actions)}>
-          <button type="button" onClick={retry} {...stylex.props(styles.retry)}>
+          <button type="button" onClick={retry} {...stylex.props(button.dark)}>
             Try again
           </button>
           <Link href="/" {...stylex.props(textLink.link)}>

@@ -101,7 +101,7 @@ The site has one light look. Source: `src/shared/ui/tokens.stylex.ts` (`colors`)
 | Muted text   | `soft`                  | `#424448`         | Descriptions, nav links, roles, and a dark pill's hover     |
 | Quieter text | `faint`                 | `#74767b`         | Tags, years, small tile lines, earlier roles and the footer |
 | Rule         | `rule`                  | `#e4e4e7`         | Hairlines under labels, the hero, each job and the footer   |
-| Action       | `invertBg`, `invertInk` | `#0e0e10`, `#fff` | The Copy email button and text selection                    |
+| Action       | `invertBg`, `invertInk` | `#0e0e10`, `#fff` | Buttons and text selection                                  |
 | Mat          | `mat`                   | `#f3f3f1`         | The ground a project's picture sits on                      |
 
 `faint` is the lightest grey of its hue that passes WCAG AA for body text on white: 4.55:1 against the 4.5:1 it needs. `soft` is dark enough, at 9.76:1, to stay a clear step above it, so an earlier role reads as quieter than the current one. Don't lighten either of them, and don't set `faint` on `mat`, where it drops to 4.09:1.
@@ -188,8 +188,8 @@ Links keep `ink` with a 1px underline 4px below the text, which thickens to 2px 
 
 ### Buttons
 
-- **Copy email**: from `src/pages/home/ui/copy-email.tsx`. A dark pill: `invertBg` with `invertInk` text, 14px weight 600, 6px by 14px padding, lightening to `soft` on hover. Every label sits in one grid cell with the inactive ones hidden, so the button stays as wide as its longest label. After a copy, "Copied" or "Selected" shows for 1600ms, from `src/pages/home/model/copy-labels.ts`, and is read out by a polite live region.
-- **Try again**: the error page's dark pill, 15px weight 500, from `src/pages/error/ui/error-page.tsx`.
+- **Button**: the site has one, a dark pill from `src/shared/ui/button.ts`: `invertBg` with `invertInk` text, 14px weight 600, 6px by 14px padding, lightening to `soft` on hover. Copy email on the home page and Try again on the error page both use it, so a new button should too.
+- **Copy email**: from `src/pages/home/ui/copy-email.tsx`. Every label sits in one grid cell with the inactive ones hidden, so the button stays as wide as its longest label. After a copy, "Copied" or "Selected" shows for 1600ms, from `src/pages/home/model/copy-labels.ts`, and is read out by a polite live region.
 - **Filter chips**: on the Projects page. 14px weight 500, 1px `#d4d4d8` border that turns `ink` on hover. A pressed chip is `ink` with `ground` text. The padding is 7px on top and 5px below, because Archivo's caps sit a pixel above the middle of the line box.
 
 ### Work list
