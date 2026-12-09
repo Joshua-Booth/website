@@ -20,7 +20,6 @@ const SHOWN = new Set(["creact", "Recipes", "Tax Calculator"]);
 const styles = stylex.create({
   home: {
     display: "inline-block",
-    marginTop: { default: "28px", [breakpoints.narrow]: "20px" },
   },
   section: {
     marginTop: { default: "72px", [breakpoints.narrow]: "48px" },
@@ -38,7 +37,10 @@ export function NotFoundPage() {
           There&apos;s no page at this address. The link may be old, or the
           address has a typo.
         </p>
-        <Link href="/" {...stylex.props(textLink.link, styles.home)}>
+        <Link
+          href="/"
+          {...stylex.props(textLink.link, pageHead.actions, styles.home)}
+        >
           Go to the home page
         </Link>
         <p {...stylex.props(pageHead.note)}>

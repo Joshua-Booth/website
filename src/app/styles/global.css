@@ -1,6 +1,7 @@
 /* Element rules StyleX can't target from a component. The reset layer is
    declared before StyleX's, so every StyleX style wins over it. The colours
-   are copies of the tokens in shared/ui/tokens.stylex.ts */
+   are copies of the tokens in shared/ui/tokens.stylex.ts: invertBg and
+   invertInk for selection, ink for the focus ring */
 @layer reset;
 
 @stylex;
