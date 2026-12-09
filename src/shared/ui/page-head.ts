@@ -26,7 +26,7 @@ export const pageHead = stylex.create({
     lineHeight: 1.45,
     color: colors.soft,
   },
-  // The 404 page's home link and the error page's buttons
+  // The 404 page's home link, and the error page's button and link
   actions: {
     marginTop: { default: "28px", [breakpoints.narrow]: "20px" },
   },

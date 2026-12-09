@@ -92,7 +92,7 @@ The Figma file holds the source mocks: the home page, the Projects page, the 404
 
 ## Colours
 
-The site has one light look. Source: `src/shared/ui/tokens.stylex.ts` (`colors`). `src/app/styles/global.css` holds copies of `invertBg` and `invertInk` for selection and of `ink` for the focus ring, which StyleX can't target, so change both together.
+The site has one light look. Source: `src/shared/ui/tokens.stylex.ts` (`colors`). `src/app/styles/global.css` holds copies of `invertBg` and `invertInk` for selection and of `ink` for the focus ring, which StyleX can't target, so change a copy whenever its token changes.
 
 | Role         | Token                   | Value             | Where                                                       |
 | ------------ | ----------------------- | ----------------- | ----------------------------------------------------------- |
