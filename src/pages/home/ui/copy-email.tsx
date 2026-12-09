@@ -7,24 +7,14 @@ import { useEffect, useRef, useState } from "react";
 import * as stylex from "@stylexjs/stylex";
 
 import { EMAIL } from "@/shared/config/site";
-import { interactive } from "@/shared/ui/interactive";
-import { colors, fonts } from "@/shared/ui/tokens.stylex";
+import { button } from "@/shared/ui/button";
 import { visuallyHidden } from "@/shared/ui/visually-hidden";
 
 import { COPY_RESET_MS, copyLabels } from "../model/copy-labels";
 
 const styles = stylex.create({
+  // One grid cell holds every label
   copy: {
-    fontFamily: fonts.sans,
-    fontSize: "14px",
-    lineHeight: "normal",
-    // The dark pill lightens on hover, like the site's other buttons
-    backgroundColor: { default: colors.invertBg, ":hover": colors.soft },
-    color: colors.invertInk,
-    borderWidth: 0,
-    paddingBlock: "6px",
-    paddingInline: "14px",
-    cursor: "pointer",
     display: "inline-grid",
   },
   label: {
@@ -93,7 +83,7 @@ export function CopyEmail({ addressId }: { addressId: string }) {
       <button
         type="button"
         onClick={() => void copy()}
-        {...stylex.props(interactive.pill, styles.copy)}
+        {...stylex.props(button.dark, styles.copy)}
       >
         {copyLabels(label).map(({ text, hidden }) => (
           <span
