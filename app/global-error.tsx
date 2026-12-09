@@ -31,23 +31,25 @@ export default function GlobalError({
     <html lang="en-NZ">
       <body style={page}>
         <title>Something went wrong</title>
-        <h1 style={{ fontSize: "40px", fontWeight: 500, margin: 0 }}>
-          Something went wrong
-        </h1>
-        <p style={{ fontSize: "18px", color: "#424448" }}>
-          This page hit an error while loading. It&apos;s most likely a one-off,
-          so try again.
-        </p>
-        <p>
-          <button type="button" onClick={retry}>
-            Try again
-          </button>{" "}
-          <Link href="/">Go to the home page</Link>
-        </p>
-        <p style={{ fontSize: "16px", color: "#424448" }}>
-          If it keeps happening, email me at{" "}
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
-        </p>
+        <main>
+          <h1 style={{ fontSize: "40px", fontWeight: 500, margin: 0 }}>
+            Something went wrong
+          </h1>
+          <p style={{ fontSize: "18px", color: "#424448" }}>
+            This page hit an error while loading. It&apos;s most likely a
+            one-off, so try again.
+          </p>
+          <p>
+            <button type="button" onClick={retry}>
+              Try again
+            </button>{" "}
+            <Link href="/">Go to the home page</Link>
+          </p>
+          <p style={{ fontSize: "16px", color: "#424448" }}>
+            If it keeps happening, email me at{" "}
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+          </p>
+        </main>
       </body>
     </html>
   );
