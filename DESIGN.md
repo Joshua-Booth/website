@@ -103,10 +103,9 @@ The site has one light look. Source: `src/shared/ui/tokens.stylex.ts` (`colors`)
 | Rule         | `rule`                  | `#e4e4e7`         | Hairlines under labels, the hero, each job and the footer   |
 | Action       | `invertBg`, `invertInk` | `#0e0e10`, `#fff` | The dark pill button and text selection                     |
 | Mat          | `mat`                   | `#f3f3f1`         | The ground a project's picture sits on                      |
+| Chip border  | `chipBorder`            | `#d4d4d8`         | A filter chip's border at rest, a step darker than `rule`   |
 
 `faint` is the lightest grey of its hue that passes WCAG AA for body text on white: 4.55:1 against the 4.5:1 it needs. `soft` is dark enough, at 9.76:1, to stay a clear step above it, so an earlier role reads as quieter than the current one. Don't lighten either of them, and don't set `faint` on `mat`, where it drops to 4.09:1.
-
-A filter chip at rest has a 1px `#d4d4d8` border, from `src/pages/projects/ui/project-list.tsx`.
 
 **No accent.** The only colour on the site comes from the projects' own pictures. Don't add a colour that doesn't mean something.
 
@@ -114,25 +113,25 @@ A filter chip at rest has a 1px `#d4d4d8` border, from `src/pages/projects/ui/pr
 
 Archivo is for everything, at weights 400 to 600. Source: `src/shared/ui/tokens.stylex.ts` (`fonts`) and `src/app/styles/fonts.ts`, which loads Archivo with its `wdth` axis. The body is 18px at line height 1.5, from `app/layout.tsx`, and components set their own sizes.
 
-| Use                                | Size                      | Weight   | Line height | Letter spacing | Source                                                      |
-| ---------------------------------- | ------------------------- | -------- | ----------- | -------------- | ----------------------------------------------------------- |
-| The name on the home page          | 64px, 44px narrow         | 500      | 1.05        | -0.025em       | `src/pages/home/ui/home-page.tsx`                           |
-| Page titles (Projects, 404, error) | 48px, 40px narrow         | 500      | 1.05        | -0.02em        | `projects-page.tsx`, `not-found-page.tsx`, `error-page.tsx` |
-| 404 and error lead                 | 20px, 18px narrow         | 400      | 1.45        |                | `not-found-page.tsx`, `error-page.tsx`                      |
-| The email address                  | `clamp(28px, 7cqw, 56px)` | 500      | 1.1         | -0.025em       | `home-page.tsx`                                             |
-| Big tile name                      | 24px                      | 600      | 1.1         | -0.01em        | `src/entities/project/ui/tiles.tsx`                         |
-| Role and intro                     | 20px, 18px narrow         | 400      |             |                | `home-page.tsx`                                             |
-| Employer                           | 18px                      | 600      | 1.3         |                | `home-page.tsx`                                             |
-| Section label                      | 16px                      | 500      | 1.3         |                | `home-page.tsx`, `project-list.tsx`                         |
-| Tile description, role line        | 16px                      | 400      | 1.45, 1.4   |                | `tiles.tsx`, `home-page.tsx`                                |
-| Small tile name                    | 16px                      | 600      | 1.1         |                | `tiles.tsx`                                                 |
-| Site name                          | 15px                      | 600      |             |                | `src/widgets/site-header/ui/site-header.tsx`                |
-| Nav, text links                    | 15px                      | 400, 500 | 1.5         |                | `site-header.tsx`, `tiles.tsx`                              |
-| Years in the work list             | 15px                      | 400      | 1.4         |                | `home-page.tsx`                                             |
-| Dark pill button                   | 14px                      | 600      | normal      |                | `src/shared/ui/button.ts`                                   |
-| Filter chips                       | 14px                      | 500      | 1.2         |                | `project-list.tsx`                                          |
-| Tags, small tile years and line    | 13px                      | 400      | 1.1         |                | `tiles.tsx`                                                 |
-| Footer                             | 13px                      | 400      |             |                | `app/layout.tsx`                                            |
+| Use                                | Size                      | Weight   | Line height | Letter spacing | Source                                          |
+| ---------------------------------- | ------------------------- | -------- | ----------- | -------------- | ----------------------------------------------- |
+| The name on the home page          | 64px, 44px narrow         | 500      | 1.05        | -0.025em       | `src/pages/home/ui/home-page.tsx`               |
+| Page titles (Projects, 404, error) | 48px, 40px narrow         | 500      | 1.05        | -0.02em        | `src/shared/ui/page-head.ts`                    |
+| 404 and error lead                 | 20px, 18px narrow         | 400      | 1.45        |                | `page-head.ts`                                  |
+| The email address                  | `clamp(28px, 7cqw, 56px)` | 500      | 1.1         | -0.025em       | `home-page.tsx`                                 |
+| Big tile name                      | 24px                      | 600      | 1.1         | -0.01em        | `src/entities/project/ui/tiles.tsx`             |
+| Role and intro                     | 20px, 18px narrow         | 400      |             |                | `home-page.tsx`                                 |
+| Employer                           | 18px                      | 600      | 1.3         |                | `home-page.tsx`                                 |
+| Section label                      | 16px                      | 500      | 1.3         |                | `src/shared/ui/section-label.tsx`               |
+| Tile description, role line        | 16px                      | 400      | 1.45, 1.4   |                | `tiles.tsx`, `home-page.tsx`                    |
+| Small tile name                    | 16px                      | 600      | 1.1         |                | `tiles.tsx`                                     |
+| Site name                          | 15px                      | 600      |             |                | `src/widgets/site-header/ui/site-header.tsx`    |
+| Nav, text links                    | 15px                      | 400, 500 | 1.5         |                | `site-header.tsx`, `src/shared/ui/text-link.ts` |
+| Years in the work list             | 15px                      | 400      | 1.4         |                | `home-page.tsx`                                 |
+| Dark pill button                   | 14px                      | 600      | normal      |                | `src/shared/ui/button.ts`                       |
+| Filter chips                       | 14px                      | 500      | 1.2         |                | `project-list.tsx`                              |
+| Tags, small tile years and line    | 13px                      | 400      | 1.1         |                | `tiles.tsx`                                     |
+| Footer                             | 13px                      | 400      |             |                | `app/layout.tsx`                                |
 
 **The Tabular Rule.** Numbers that line up use tabular numerals: tile tags and the years in the work list.
 
@@ -140,9 +139,9 @@ Keep Inter and JetBrains Mono out, along with all-mono labels and `//` separator
 
 ## Spacing and layout
 
-Source: `src/shared/ui/tokens.stylex.ts` (`space`, `breakpoints`) and each page's styles.
+Source: `src/shared/ui/tokens.stylex.ts` (`space`, `sizes`, `breakpoints`) and each page's styles.
 
-- **Page width** (1200px): the header, main and footer all stop here.
+- **Page width** (1200px, `sizes.page`): the header, main and footer all stop here. Every page's main is `Main` from `src/shared/ui/page-frame.tsx`.
 - **Gutter** (`clamp(16px, 1.6vw, 20px)`, `space.gutter`): the page's side padding.
 - **Narrow** (`@container (max-width: 760px)`) and **mid** (`@container (min-width: 761px) and (max-width: 1040px)`): container queries on the site, not media queries, so a copy of any part lays out the same.
 
@@ -150,7 +149,7 @@ There's no spacing scale token. The recurring steps:
 
 - Page titles and the home hero start 96px below the header, 56px narrow.
 - Sections are 120px apart, 80px narrow. The first is 64px below the hero.
-- A section label has 12px under its text, a hairline, then 32px to its content.
+- A section label has 12px under its text, a hairline, then 32px to its content, from `SectionLabel` in `src/shared/ui/section-label.tsx`. Its `tight` prop drops the 32px for content that sets its own space, like the work list.
 - Big tiles: three columns, two at mid, one narrow, with 33px between columns and 56px between rows (48px narrow). A wide tile spans two.
 - Small tiles: four columns, three at mid, two narrow, with 20px (16px narrow) between columns and 40px (32px narrow) between rows.
 - The footer sits 120px below the page, under a 1px hairline with 16px above its text, from `app/layout.tsx`.
@@ -185,13 +184,13 @@ Tile pictures are exported from the Figma mats at 2x (big tiles 756px wide, smal
 
 ### Text links
 
-Links keep `ink` with a 1px underline 4px below the text, which thickens to 2px on hover, from `textLink` in `tiles.tsx`. Every link that opens a new tab says so to screen readers, from `src/shared/ui/new-tab-note.tsx`.
+Links keep `ink` with a 1px underline 4px below the text, which thickens to 2px on hover, from `textLink` in `src/shared/ui/text-link.ts`. Every link that opens a new tab says so to screen readers, from `src/shared/ui/new-tab-note.tsx`.
 
 ### Buttons
 
 - **Dark pill**: the site's one action button, from `src/shared/ui/button.ts`: `invertBg` with `invertInk` text, 14px weight 600, 6px by 14px padding, lightening to `soft` on hover. Copy email on the home page and Try again on the error page both use it, so a new action button should too. Filter chips, below, are toggles and have their own look.
 - **Copy email**: from `src/pages/home/ui/copy-email.tsx`. Every label sits in one grid cell with the inactive ones hidden, so the button stays as wide as its longest label. After a copy, "Copied" or "Selected" shows for 1600ms, from `src/pages/home/model/copy-labels.ts`, and is read out by a polite live region.
-- **Filter chips**: on the Projects page. 14px weight 500, 1px `#d4d4d8` border that turns `ink` on hover. A pressed chip is `ink` with `ground` text. The padding is 7px on top and 5px below, because Archivo's caps sit a pixel above the middle of the line box.
+- **Filter chips**: on the Projects page. 14px weight 500, 1px `chipBorder` border that turns `ink` on hover. A pressed chip is `ink` with `ground` text. The padding is 7px on top and 5px below, because Archivo's caps sit a pixel above the middle of the line box.
 
 ### Work list
 
