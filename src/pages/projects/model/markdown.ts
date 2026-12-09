@@ -6,6 +6,8 @@ import {
 
 export function projectsMarkdown(): string {
   return [
+    "## Main projects",
+    "",
     ...BIG_PROJECTS.map((p) => `- ${showcaseLine(p)}`),
     "",
     "## Designs and tools",
