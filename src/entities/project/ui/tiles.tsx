@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import * as stylex from "@stylexjs/stylex";
 
 import { NewTabNote } from "@/shared/ui/new-tab-note";
+import { textLink } from "@/shared/ui/text-link";
 import { breakpoints, colors } from "@/shared/ui/tokens.stylex";
 
 const styles = stylex.create({
@@ -129,18 +130,6 @@ const styles = stylex.create({
     fontSize: "15px",
     lineHeight: 1.5,
     color: colors.faint,
-  },
-});
-
-export const textLink = stylex.create({
-  link: {
-    fontSize: "15px",
-    fontWeight: 500,
-    lineHeight: 1.5,
-    color: colors.ink,
-    textDecorationLine: "underline",
-    textDecorationThickness: { default: "1px", ":hover": "2px" },
-    textUnderlineOffset: "4px",
   },
 });
 

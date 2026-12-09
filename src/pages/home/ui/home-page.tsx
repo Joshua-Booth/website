@@ -1,5 +1,4 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
 
 import * as stylex from "@stylexjs/stylex";
 
@@ -7,12 +6,15 @@ import { SiteHeader } from "@/widgets/site-header/ui/site-header";
 
 import { JOBS } from "@/entities/job/model/jobs";
 import { BIG_PROJECTS } from "@/entities/project/model/showcase";
-import { BigTile, BigTiles, textLink } from "@/entities/project/ui/tiles";
+import { BigTile, BigTiles } from "@/entities/project/ui/tiles";
 
 import type { SiteFlags } from "@/shared/config/flags";
 import { isLive, pageInfo } from "@/shared/config/pages";
 import { EMAIL, INTRO, LINKS, NAME } from "@/shared/config/site";
 import { NewTabNote } from "@/shared/ui/new-tab-note";
+import { Main } from "@/shared/ui/page-frame";
+import { SectionLabel } from "@/shared/ui/section-label";
+import { textLink } from "@/shared/ui/text-link";
 import { breakpoints, colors } from "@/shared/ui/tokens.stylex";
 
 import { homeJsonLd } from "../model/json-ld";
@@ -21,12 +23,6 @@ import { CopyEmail } from "./copy-email";
 const [user, domain] = EMAIL.split("@");
 
 const styles = stylex.create({
-  main: {
-    flexGrow: 1,
-    width: "100%",
-    maxWidth: "1200px",
-    marginInline: "auto",
-  },
   hero: {
     display: "flex",
     flexWrap: "wrap",
@@ -65,30 +61,6 @@ const styles = stylex.create({
   },
   firstSection: {
     marginTop: { default: "64px", [breakpoints.narrow]: "56px" },
-  },
-  label: {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "baseline",
-    gap: "16px",
-    marginTop: 0,
-    marginInline: 0,
-    marginBottom: "32px",
-    paddingBottom: "12px",
-    borderBottomWidth: "1px",
-    borderBottomStyle: "solid",
-    borderBottomColor: colors.rule,
-    fontSize: "16px",
-    fontWeight: 500,
-    lineHeight: 1.3,
-  },
-  labelText: {
-    margin: 0,
-    fontSize: "inherit",
-    fontWeight: "inherit",
-  },
-  labelTight: {
-    marginBottom: 0,
   },
   postHead: {
     margin: 0,
@@ -179,31 +151,6 @@ const styles = stylex.create({
   },
 });
 
-function Label({
-  id,
-  children,
-  tight,
-  allProjects,
-}: {
-  id: string;
-  children: ReactNode;
-  tight?: boolean;
-  allProjects?: boolean;
-}) {
-  return (
-    <div {...stylex.props(styles.label, tight && styles.labelTight)}>
-      <h2 id={id} {...stylex.props(styles.labelText)}>
-        {children}
-      </h2>
-      {allProjects && (
-        <Link href="/projects" {...stylex.props(textLink.link)}>
-          All projects
-        </Link>
-      )}
-    </div>
-  );
-}
-
 /** The home page, from the Figma home mock. */
 export function HomePage({ flags }: { flags: SiteFlags }) {
   const writing = isLive("/writing/this-site", flags);
@@ -218,7 +165,7 @@ export function HomePage({ flags }: { flags: SiteFlags }) {
       />
       <SiteHeader current="home" />
 
-      <main {...stylex.props(styles.main)}>
+      <Main>
         <div {...stylex.props(styles.hero)}>
           <h1 {...stylex.props(styles.name)}>{NAME}</h1>
           <p {...stylex.props(styles.role)}>{INTRO.role}</p>
@@ -230,9 +177,12 @@ export function HomePage({ flags }: { flags: SiteFlags }) {
           aria-labelledby="projects-heading"
           {...stylex.props(styles.section, styles.firstSection)}
         >
-          <Label id="projects-heading" allProjects>
+          <SectionLabel
+            id="projects-heading"
+            link={{ href: "/projects", text: "All projects" }}
+          >
             Projects
-          </Label>
+          </SectionLabel>
           <BigTiles>
             {BIG_PROJECTS.map((project, i) => (
               <BigTile key={project.name} project={project} eager={i < 2} />
@@ -246,7 +196,7 @@ export function HomePage({ flags }: { flags: SiteFlags }) {
             aria-labelledby="writing-heading"
             {...stylex.props(styles.section)}
           >
-            <Label id="writing-heading">Writing</Label>
+            <SectionLabel id="writing-heading">Writing</SectionLabel>
             <h3 {...stylex.props(styles.postHead)}>
               <Link
                 href="/writing/this-site"
@@ -266,9 +216,9 @@ export function HomePage({ flags }: { flags: SiteFlags }) {
           aria-labelledby="work-heading"
           {...stylex.props(styles.section)}
         >
-          <Label id="work-heading" tight>
+          <SectionLabel id="work-heading" tight>
             Work
-          </Label>
+          </SectionLabel>
           <ul {...stylex.props(styles.jobs)}>
             {JOBS.map((job) => (
               <li key={job.employer} {...stylex.props(styles.job)}>
@@ -294,9 +244,9 @@ export function HomePage({ flags }: { flags: SiteFlags }) {
           aria-labelledby="contact-heading"
           {...stylex.props(styles.section)}
         >
-          <Label id="contact-heading" tight>
+          <SectionLabel id="contact-heading" tight>
             Contact
-          </Label>
+          </SectionLabel>
           <a
             id="contact-email"
             href={`mailto:${EMAIL}`}
@@ -325,7 +275,7 @@ export function HomePage({ flags }: { flags: SiteFlags }) {
             </a>
           </div>
         </section>
-      </main>
+      </Main>
     </>
   );
 }
