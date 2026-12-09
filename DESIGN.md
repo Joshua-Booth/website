@@ -118,6 +118,7 @@ Archivo is for everything, at weights 400 to 600. Source: `src/shared/ui/tokens.
 | ---------------------------------- | ------------------------- | -------- | ----------- | -------------- | ----------------------------------------------------------- |
 | The name on the home page          | 64px, 44px narrow         | 500      | 1.05        | -0.025em       | `src/pages/home/ui/home-page.tsx`                           |
 | Page titles (Projects, 404, error) | 48px, 40px narrow         | 500      | 1.05        | -0.02em        | `projects-page.tsx`, `not-found-page.tsx`, `error-page.tsx` |
+| 404 and error lead                 | 20px, 18px narrow         | 400      | 1.45        |                | `not-found-page.tsx`, `error-page.tsx`                      |
 | The email address                  | `clamp(28px, 7cqw, 56px)` | 500      | 1.1         | -0.025em       | `home-page.tsx`                                             |
 | Big tile name                      | 24px                      | 600      | 1.1         | -0.01em        | `src/entities/project/ui/tiles.tsx`                         |
 | Role and intro                     | 20px, 18px narrow         | 400      |             |                | `home-page.tsx`                                             |
@@ -125,9 +126,11 @@ Archivo is for everything, at weights 400 to 600. Source: `src/shared/ui/tokens.
 | Section label                      | 16px                      | 500      | 1.3         |                | `home-page.tsx`, `project-list.tsx`                         |
 | Tile description, role line        | 16px                      | 400      | 1.45, 1.4   |                | `tiles.tsx`, `home-page.tsx`                                |
 | Small tile name                    | 16px                      | 600      | 1.1         |                | `tiles.tsx`                                                 |
+| Site name                          | 15px                      | 600      |             |                | `src/widgets/site-header/ui/site-header.tsx`                |
 | Nav, text links                    | 15px                      | 400, 500 | 1.5         |                | `site-header.tsx`, `tiles.tsx`                              |
+| Years in the work list             | 15px                      | 400      | 1.4         |                | `home-page.tsx`                                             |
 | Filter chips                       | 14px                      | 500      | 1.2         |                | `project-list.tsx`                                          |
-| Tags, years, small tile line       | 13px                      | 400      | 1.1         |                | `tiles.tsx`                                                 |
+| Tags, small tile years and line    | 13px                      | 400      | 1.1         |                | `tiles.tsx`                                                 |
 | Footer                             | 13px                      | 400      |             |                | `app/layout.tsx`                                            |
 
 **The Tabular Rule.** Numbers that line up use tabular numerals: tile tags and the years in the work list.
