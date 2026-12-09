@@ -17,6 +17,7 @@ import {
   SmallTiles,
 } from "@/entities/project/ui/tiles";
 
+import { SectionLabel } from "@/shared/ui/section-label";
 import { breakpoints, colors } from "@/shared/ui/tokens.stylex";
 
 type Filter = "all" | ProjectKind;
@@ -34,7 +35,7 @@ const styles = stylex.create({
   chip: {
     borderWidth: "1px",
     borderStyle: "solid",
-    borderColor: { default: "#d4d4d8", ":hover": colors.ink },
+    borderColor: { default: colors.chipBorder, ":hover": colors.ink },
     borderRadius: "999px",
     backgroundColor: "transparent",
     color: colors.ink,
@@ -53,17 +54,10 @@ const styles = stylex.create({
     backgroundColor: colors.ink,
     color: colors.ground,
   },
-  label: {
+  small: {
     marginTop: { default: "120px", [breakpoints.narrow]: "80px" },
-    marginBottom: "32px",
-    paddingBottom: "12px",
-    borderBottomWidth: "1px",
-    borderBottomStyle: "solid",
-    borderBottomColor: colors.rule,
-    fontSize: "16px",
-    fontWeight: 500,
   },
-  labelFirst: {
+  first: {
     marginTop: 0,
   },
 });
@@ -107,10 +101,11 @@ export function ProjectList() {
       )}
 
       {anySmall && (
-        <>
-          <h2 {...stylex.props(styles.label, !anyBig && styles.labelFirst)}>
-            Designs and tools
-          </h2>
+        <section
+          aria-labelledby="designs-and-tools"
+          {...stylex.props(styles.small, !anyBig && styles.first)}
+        >
+          <SectionLabel id="designs-and-tools">Designs and tools</SectionLabel>
           <SmallTiles>
             {SMALL_PROJECTS.map((project) => (
               <SmallTile
@@ -120,7 +115,7 @@ export function ProjectList() {
               />
             ))}
           </SmallTiles>
-        </>
+        </section>
       )}
     </>
   );

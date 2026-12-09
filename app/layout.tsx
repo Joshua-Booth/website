@@ -11,7 +11,7 @@ import { HashFocus } from "@/features/hash-focus/ui/hash-focus";
 
 import { DESCRIPTION, LOCALE, NAME, SITE_URL } from "@/shared/config/site";
 import { icon } from "@/shared/ui/icon";
-import { colors, fonts, space } from "@/shared/ui/tokens.stylex";
+import { colors, fonts, sizes, space } from "@/shared/ui/tokens.stylex";
 
 // The .ico is for browsers that can't use the SVG
 export const metadata: Metadata = {
@@ -68,7 +68,7 @@ const styles = stylex.create({
   // A hairline over the footer
   foot: {
     width: "100%",
-    maxWidth: "1200px",
+    maxWidth: sizes.page,
     marginInline: "auto",
     marginTop: "120px",
     borderTopWidth: "1px",

@@ -12,6 +12,8 @@ export const colors = stylex.defineVars({
   invertInk: "#fff",
   // The ground a project's picture sits on
   mat: "#f3f3f1",
+  // A filter chip's border at rest, a step darker than rule
+  chipBorder: "#d4d4d8",
 });
 
 export const fonts = stylex.defineVars({
@@ -23,7 +25,8 @@ export const space = stylex.defineVars({
 });
 
 export const sizes = stylex.defineConsts({
-  page: "1240px",
+  // The header, main and footer all stop here
+  page: "1200px",
 });
 
 // Narrow is the site's width, not the window's, so a copy of any part lays out

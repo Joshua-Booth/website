@@ -3,12 +3,12 @@ import Link from "next/link";
 import * as stylex from "@stylexjs/stylex";
 
 import { NAME } from "@/shared/config/site";
-import { breakpoints, colors } from "@/shared/ui/tokens.stylex";
+import { breakpoints, colors, sizes } from "@/shared/ui/tokens.stylex";
 
 const styles = stylex.create({
   bar: {
     width: "100%",
-    maxWidth: "1200px",
+    maxWidth: sizes.page,
     marginInline: "auto",
     paddingTop: { default: "24px", [breakpoints.narrow]: "18px" },
     display: "flex",
