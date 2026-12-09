@@ -141,7 +141,7 @@ Keep Inter and JetBrains Mono out, along with all-mono labels and `//` separator
 
 Source: `src/shared/ui/tokens.stylex.ts` (`space`, `sizes`, `breakpoints`) and each page's styles.
 
-- **Page width** (1200px, `sizes.page`): the header, main and footer all stop here. Every page's main is `Main` from `src/shared/ui/page-frame.tsx`.
+- **Page width** (1200px, `sizes.page`): the header, main and footer all stop here. Every page's main is `Main` from `src/shared/ui/page-frame.tsx`, apart from the global error page (`app/global-error.tsx`), which replaces the root layout and so gets none of the site's styles. It has a plain `main` and its own inline styles.
 - **Gutter** (`clamp(16px, 1.6vw, 20px)`, `space.gutter`): the page's side padding.
 - **Narrow** (`@container (max-width: 760px)`) and **mid** (`@container (min-width: 761px) and (max-width: 1040px)`): container queries on the site, not media queries, so a copy of any part lays out the same.
 
