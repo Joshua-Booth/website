@@ -186,7 +186,10 @@ export function BigTile({
           alt={picture.alt}
           // Already sized and compressed when exported from Figma
           unoptimized
-          preload={eager}
+          // The largest image is the first tile on a phone and the second on
+          // a computer, so both load first, not one preloaded
+          loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "high" : "auto"}
           sizes={
             wide
               ? "(max-width: 760px) 100vw, 790px"
