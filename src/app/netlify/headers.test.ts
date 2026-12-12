@@ -52,4 +52,11 @@ describe("netlifyHeaders", () => {
       "/llms-full.txt",
     ]);
   });
+
+  it("sends the WebMCP origin trial token on every page when there is one", () => {
+    expect(netlifyHeaders(ALL_OFF, "token123")).toMatch(
+      /^\/\*\n {2}Origin-Trial: token123\n\n\/\n/
+    );
+    expect(netlifyHeaders(ALL_OFF, "")).not.toContain("Origin-Trial");
+  });
 });

@@ -8,7 +8,10 @@ import { archivo } from "@/app/styles/fonts";
 import "@/app/styles/global.css";
 
 import { HashFocus } from "@/features/hash-focus/ui/hash-focus";
+import { WebMcpTools } from "@/features/webmcp/ui/webmcp-tools";
 
+import { getSiteFlags } from "@/shared/api/site-flags";
+import { livePages } from "@/shared/config/pages";
 import { DESCRIPTION, LOCALE, NAME, SITE_URL } from "@/shared/config/site";
 import { icon } from "@/shared/ui/icon";
 import { colors, fonts, sizes, space } from "@/shared/ui/tokens.stylex";
@@ -88,7 +91,12 @@ const styles = stylex.create({
   },
 });
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const flags = await getSiteFlags();
   const html = stylex.props(styles.html);
 
   return (
@@ -111,6 +119,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </footer>
           </div>
           <HashFocus />
+          <WebMcpTools pages={livePages(flags)} />
         </div>
       </body>
     </html>

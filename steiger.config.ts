@@ -13,9 +13,9 @@ export default defineConfig([
     },
   },
   {
-    // Its one importer is app/layout.tsx, outside src/, where steiger can't
+    // Their one importer is app/layout.tsx, outside src/, where steiger can't
     // see it
-    files: ["./src/features/hash-focus/**"],
+    files: ["./src/features/hash-focus/**", "./src/features/webmcp/**"],
     rules: {
       "fsd/insignificant-slice": "off",
     },
