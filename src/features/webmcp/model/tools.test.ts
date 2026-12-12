@@ -1,3 +1,5 @@
+import type { ModelContext, ModelContextTool } from "./model-context";
+
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -7,7 +9,6 @@ import {
 
 import type { PagePath } from "@/shared/config/pages";
 
-import type { ModelContextTool } from "./model-context";
 import { registerTools, siteTools } from "./tools";
 
 afterEach(() => {
@@ -24,6 +25,9 @@ function tool(name: string, pages: readonly PagePath[] = ["/", "/projects"]) {
   return found;
 }
 
+const jobs = async (pages: readonly PagePath[]) =>
+  tool("list_work", pages).execute({}, { signal });
+
 describe("siteTools", () => {
   it("are all read-only", () => {
     expect(siteTools(["/"]).map((t) => t.annotations.readOnlyHint)).toEqual([
@@ -35,12 +39,14 @@ describe("siteTools", () => {
 
   it("lists every project, or those of one kind", async () => {
     const all = await tool("list_projects").execute({}, { signal });
+
     const games = await tool("list_projects").execute(
       { kind: "games" },
       { signal }
     );
 
     expect(all).toHaveLength(BIG_PROJECTS.length + SMALL_PROJECTS.length);
+
     expect(games).toEqual(
       BIG_PROJECTS.filter((p) => p.kind === "games").map((p) =>
         expect.objectContaining({ name: p.name, kind: "games" })
@@ -49,22 +55,24 @@ describe("siteTools", () => {
   });
 
   it("links a job's case study only when its page is live", async () => {
-    const jobs = (pages: readonly PagePath[]) =>
-      tool("list_work", pages).execute({}, { signal });
-
     expect(JSON.stringify(await jobs(["/"]))).not.toContain("pcos-protocol");
+
     expect(JSON.stringify(await jobs(["/", "/work/pcos-protocol"]))).toContain(
       "https://joshuabooth.nz/work/pcos-protocol"
     );
   });
 
   it("reads a live page's Markdown and refuses any other path", async () => {
-    const fetch = vi.fn(async () => new Response("# Projects"));
+    const fetch = vi.fn<typeof globalThis.fetch>(
+      async () => new Response("# Projects")
+    );
+
     vi.stubGlobal("fetch", fetch);
 
     await expect(
       tool("read_page").execute({ path: "/projects" }, { signal })
     ).resolves.toBe("# Projects");
+
     expect(fetch).toHaveBeenCalledWith("/projects.md", { signal });
 
     await expect(
@@ -76,8 +84,9 @@ describe("siteTools", () => {
 describe("registerTools", () => {
   it("registers each tool with the signal that unregisters it", () => {
     const registered: ModelContextTool[] = [];
+
     const context = {
-      registerTool: vi.fn(async (t: ModelContextTool) => {
+      registerTool: vi.fn<ModelContext["registerTool"]>(async (t) => {
         registered.push(t);
       }),
     };
@@ -89,6 +98,7 @@ describe("registerTools", () => {
       "list_work",
       "read_page",
     ]);
+
     expect(context.registerTool).toHaveBeenCalledWith(expect.anything(), {
       signal,
     });

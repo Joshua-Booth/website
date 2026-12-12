@@ -57,6 +57,7 @@ describe("netlifyHeaders", () => {
     expect(netlifyHeaders(ALL_OFF, "token123")).toMatch(
       /^\/\*\n {2}Origin-Trial: token123\n\n\/\n/
     );
+
     expect(netlifyHeaders(ALL_OFF, "")).not.toContain("Origin-Trial");
   });
 });

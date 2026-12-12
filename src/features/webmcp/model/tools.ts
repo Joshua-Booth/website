@@ -18,7 +18,7 @@ const KINDS = Object.keys(KIND_LABELS).filter(
 
 const READ_ONLY = { readOnlyHint: true };
 
-function listProjects(kind: unknown) {
+function listProjects(only: unknown) {
   const big = BIG_PROJECTS.map(({ name, kind, about, tag, links }) => ({
     name,
     kind,
@@ -36,7 +36,7 @@ function listProjects(kind: unknown) {
   }));
 
   return [...big, ...small].filter(
-    (project) => kind === undefined || project.kind === kind
+    (project) => only === undefined || project.kind === only
   );
 }
 

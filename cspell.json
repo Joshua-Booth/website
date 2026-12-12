@@ -33,6 +33,7 @@
     ".claude/skills/renderlint-fix/**"
   ],
   "words": [
+    "WebMCP",
     "Realive",
     "Archivo",
     "commitlint",
