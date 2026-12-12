@@ -5,9 +5,20 @@ import { POSTHOG, SITE_URL } from "@/shared/config/site";
 // previews send no events.
 
 async function startPostHog() {
-  const { default: posthog } = await import("posthog-js");
+  // The slim build with only the parts the site uses, so the code for surveys,
+  // product tours, chat and experiments is never downloaded
+  const [{ default: posthog }, extensions] = await Promise.all([
+    import("posthog-js/dist/module.slim"),
+    import("posthog-js/dist/extension-bundles"),
+  ]);
 
   posthog.init(POSTHOG.key, {
+    __extensionClasses: {
+      ...extensions.AnalyticsExtensions,
+      ...extensions.SessionReplayExtensions,
+      ...extensions.ErrorTrackingExtensions,
+      ...extensions.ToolbarExtensions,
+    },
     api_host: POSTHOG.proxyHost,
     ui_host: POSTHOG.uiHost,
     // Page views on client-side navigation come from the history tracking in
