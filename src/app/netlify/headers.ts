@@ -6,8 +6,12 @@ const DESCRIBED_BY = '</llms.txt>; rel="describedby"';
 const PLAIN_TYPE = "text/plain; charset=utf-8";
 const LLMS_FILES = ["/llms.txt", "/llms-full.txt"] as const;
 
-export function netlifyHeaders(flags: SiteFlags): string {
+export function netlifyHeaders(
+  flags: SiteFlags,
+  webMcpTrialToken = process.env.WEBMCP_TRIAL_TOKEN
+): string {
   return [
+    ...(webMcpTrialToken ? [`/*\n  Origin-Trial: ${webMcpTrialToken}\n`] : []),
     ...livePages(flags).flatMap((path) => [
       `${path}\n  Link: ${DESCRIBED_BY}\n`,
       `${exportPath(path, "html")}\n  Link: ${DESCRIBED_BY}\n`,
