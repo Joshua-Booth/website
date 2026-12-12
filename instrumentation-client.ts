@@ -5,8 +5,6 @@ import { POSTHOG, SITE_URL } from "@/shared/config/site";
 // previews send no events.
 
 async function startPostHog() {
-  // The slim build with only the parts the site uses, so the code for surveys,
-  // product tours, chat and experiments is never downloaded
   const [{ default: posthog }, extensions] = await Promise.all([
     import("posthog-js/dist/module.slim"),
     import("posthog-js/dist/extension-bundles"),
