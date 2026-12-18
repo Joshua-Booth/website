@@ -1,4 +1,6 @@
-import { expect, fn, waitFor } from "storybook/test";
+import { useState } from "react";
+
+import { expect, fn, spyOn, waitFor } from "storybook/test";
 
 import { EMAIL } from "@/shared/config/site";
 
@@ -102,5 +104,49 @@ Default.test(
     );
 
     await expect(getSelection()?.toString()).toBe(EMAIL);
+  }
+);
+
+/** Leave unmounts the button, as following a link to another page does. */
+function LeavingPage({ addressId }: { addressId: string }) {
+  const [isHere, setIsHere] = useState(true);
+
+  return isHere ? (
+    <>
+      <span id={addressId}>{EMAIL}</span> <CopyEmail addressId={addressId} />{" "}
+      <button type="button" onClick={() => setIsHere(false)}>
+        Leave
+      </button>
+    </>
+  ) : null;
+}
+
+export const LeavesMidCopy = meta.story({
+  render: (args) => <LeavingPage {...args} />,
+});
+
+LeavesMidCopy.test(
+  "sets no reset timer when the visitor leaves mid-copy",
+  async ({ canvas, userEvent }) => {
+    const write = Promise.withResolvers<void>();
+    const restoreClipboard = stubClipboard(fn(() => write.promise));
+    const timers = spyOn(window, "setTimeout");
+
+    try {
+      await userEvent.click(canvas.getByRole("button", { name: "Copy email" }));
+      await userEvent.click(canvas.getByRole("button", { name: "Leave" }));
+
+      // copy() resumes before this await does, as it awaited the write first
+      write.resolve();
+      await write.promise;
+
+      await expect(timers).not.toHaveBeenCalledWith(
+        expect.anything(),
+        COPY_RESET_MS
+      );
+    } finally {
+      timers.mockRestore();
+      restoreClipboard();
+    }
   }
 );
