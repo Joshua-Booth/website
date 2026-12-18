@@ -37,13 +37,16 @@ export function CopyEmail({ addressId }: { addressId: string }) {
   const [label, setLabel] = useState<CopyLabel>("Copy email");
   const [announcement, setAnnouncement] = useState("");
   const reset = useRef(0);
+  const isMounted = useRef(false);
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    isMounted.current = true;
+
+    return () => {
+      isMounted.current = false;
       clearTimeout(reset.current);
-    },
-    []
-  );
+    };
+  }, []);
 
   async function copy() {
     let status: CopyStatus;
@@ -66,6 +69,9 @@ export function CopyEmail({ addressId }: { addressId: string }) {
 
       status = "Selected";
     }
+
+    // The visitor can leave while the write is pending, after the cleanup ran
+    if (!isMounted.current) return;
 
     setLabel(status);
     setAnnouncement(status);
