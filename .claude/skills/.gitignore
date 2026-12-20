@@ -1,0 +1,6 @@
+# pnpm
+/posthog-js
+/renderlint-e2e
+/renderlint-fix
+/renderlint-setup
+# pnpm end
