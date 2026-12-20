@@ -4,20 +4,8 @@ allowBuilds:
   esbuild: false
   lefthook: false
   sharp: false
-minimumReleaseAgeExclude:
-  - "@storybook/addon-vitest@11.0.0-beta.0"
-  - "@storybook/builder-vite@11.0.0-beta.0"
-  - "@storybook/nextjs-vite@11.0.0-beta.0"
-  - "@storybook/react-vite@11.0.0-beta.0"
-  - "@storybook/react@11.0.0-beta.0"
-  - storybook@11.0.0-beta.0
-  - vite-plugin-storybook-nextjs@11.0.0-beta.0
-overrides:
-  # serve 14.2.6 pins compression 1.8.1, which has a memory-leak DoS
-  # (GHSA-vc2v-76pw-4v95). Remove this once a serve release allows 1.8.2.
-  compression: ^1.8.2
-auditConfig:
-  ignoreGhsas:
+audit:
+  ignore:
     # braces <=3.0.3 stack-exhaustion DoS. No patched release exists yet. It
     # only reaches this site through lint and build tooling (the StyleX
     # PostCSS and ESLint plugins, eslint-plugin-check-file and steiger, via

@@ -4,7 +4,7 @@ idiomatic_version_file_enable_tools = ["node"]
 
 [tools]
 # Netlify reads the pnpm version from package.json's packageManager field, so keep the two in step
-pnpm = "12.8.1"
+pnpm = "12.30.1"
 
 [env]
 _.path = ["./node_modules/.bin"]
