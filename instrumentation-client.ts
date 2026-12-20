@@ -11,7 +11,7 @@ async function startPostHog() {
   ]);
 
   posthog.init(POSTHOG.key, {
-    __extensionClasses: {
+    extensionClasses: {
       ...extensions.AnalyticsExtensions,
       ...extensions.SessionReplayExtensions,
       ...extensions.ErrorTrackingExtensions,
