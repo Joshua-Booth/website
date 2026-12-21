@@ -1,9 +1,11 @@
 import { useEffect, useLayoutEffect } from "react";
 
+import { hashId } from "../model/hash-id";
+
 export function useHashFocus() {
   useLayoutEffect(() => {
     const target = location.hash
-      ? document.getElementById(decodeURIComponent(location.hash.slice(1)))
+      ? document.getElementById(hashId(location.hash))
       : null;
 
     if (target?.matches("a, button")) {
@@ -28,9 +30,7 @@ export function useSectionFocus() {
 
       if (!link || link.pathname !== location.pathname || !link.hash) return;
 
-      const target = document.getElementById(
-        decodeURIComponent(link.hash.slice(1))
-      );
+      const target = document.getElementById(hashId(link.hash));
 
       if (!target || target.matches("a, button")) return;
 
