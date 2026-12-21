@@ -34,6 +34,9 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+// Read once, when the site is built
+const BUILD_YEAR = new Date().getFullYear();
+
 const styles = stylex.create({
   html: {
     backgroundColor: colors.ground,
@@ -104,7 +107,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div {...stylex.props(styles.page)}>
             {children}
             <footer {...stylex.props(styles.foot)}>
-              <span>© 2026</span>
+              <span>© {BUILD_YEAR}</span>
               <a href="#top" {...stylex.props(styles.footLink)}>
                 Back to top <ArrowUp {...stylex.props(icon.inline)} />
               </a>
