@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-
 import * as stylex from "@stylexjs/stylex";
 
 import type { ProjectKind } from "@/entities/project/model/showcase";
@@ -21,9 +19,11 @@ import { SectionLabel } from "@/shared/ui/section-label";
 import { breakpoints, colors } from "@/shared/ui/tokens.stylex";
 import { visuallyHidden } from "@/shared/ui/visually-hidden";
 
-type Filter = "all" | ProjectKind;
-
-const FILTERS: readonly Filter[] = ["all", "apps", "designs", "games", "tools"];
+import {
+  FIRST_PAINT_SCRIPT,
+  PROJECT_FILTERS,
+  useProjectFilter,
+} from "../model/use-project-filter";
 
 const styles = stylex.create({
   filters: {
@@ -65,21 +65,29 @@ const styles = stylex.create({
 
 /** Every project, big ones first, with a filter by what they are. */
 export function ProjectList() {
-  const [filter, setFilter] = useState<Filter>("all");
+  const [filter, chooseFilter] = useProjectFilter();
   const shows = (kind: ProjectKind) => filter === "all" || filter === kind;
   const anyBig = BIG_PROJECTS.some((p) => shows(p.kind));
   const anySmall = SMALL_PROJECTS.some((p) => shows(p.kind));
 
   return (
     <>
+      {/* It only runs in the built page. As text/plain, React doesn't warn
+          about a script it won't run when a link opens this page */}
+      <script
+        type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: FIRST_PAINT_SCRIPT }}
+      />
+
       <div role="group" aria-label="Show" {...stylex.props(styles.filters)}>
-        {FILTERS.map((key) => (
+        {PROJECT_FILTERS.map((key) => (
           <button
             key={key}
             type="button"
             aria-pressed={filter === key}
             onClick={() => {
-              setFilter(key);
+              chooseFilter(key);
             }}
             {...stylex.props(styles.chip, filter === key && styles.on)}
           >
@@ -91,7 +99,7 @@ export function ProjectList() {
       {/* The big tiles' heading is for screen readers, so the page's outline
           goes Projects, Main projects, then Designs and tools */}
       {anyBig && (
-        <section aria-labelledby="main-projects">
+        <section aria-labelledby="main-projects" data-tiles>
           <h2 id="main-projects" {...stylex.props(visuallyHidden.text)}>
             Main projects
           </h2>
@@ -111,6 +119,7 @@ export function ProjectList() {
       {anySmall && (
         <section
           aria-labelledby="designs-and-tools"
+          data-tiles
           {...stylex.props(styles.small, !anyBig && styles.first)}
         >
           <SectionLabel id="designs-and-tools">Designs and tools</SectionLabel>
