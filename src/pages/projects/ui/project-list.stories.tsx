@@ -6,7 +6,10 @@ import {
 } from "@/entities/project/model/showcase";
 
 import preview from "../../../../.storybook/preview";
-import { FIRST_PAINT_SCRIPT } from "../model/use-project-filter";
+import {
+  FIRST_PAINT_SCRIPT,
+  PROJECT_FILTERS,
+} from "../model/use-project-filter";
 import { ProjectList } from "./project-list";
 
 const PROJECTS = [...BIG_PROJECTS, ...SMALL_PROJECTS];
@@ -45,9 +48,10 @@ const meta = preview.meta({
 export const Default = meta.story();
 
 export const FromLink = meta.story({
-  beforeEach: () => {
+  beforeEach: async () => {
     setShow("designs");
     runFirstPaintScript();
+    await expect(firstPaintStyle()).not.toBeNull();
   },
 });
 
@@ -119,18 +123,29 @@ Default.test(
     const shown = (level: number) =>
       built.getAllByRole("heading", { level }).map((h) => h.textContent);
 
-    try {
-      setShow("designs");
-      await expect(shown(3)).toEqual(PROJECTS.map(({ name }) => name));
-
+    const shownFor = (filter: string) => {
+      setShow(filter);
       runFirstPaintScript();
-      await expect(shown(2)).toEqual(["Designs and tools"]);
 
-      await expect(shown(3)).toEqual(
-        PROJECTS.filter(({ kind }) => kind === "designs").map(
-          ({ name }) => name
+      const names = shown(3);
+
+      firstPaintStyle()?.remove();
+
+      return names;
+    };
+
+    try {
+      await expect(PROJECT_FILTERS.map(shownFor)).toEqual(
+        PROJECT_FILTERS.map((filter) =>
+          PROJECTS.filter(
+            ({ kind }) => filter === "all" || kind === filter
+          ).map(({ name }) => name)
         )
       );
+
+      setShow("designs");
+      runFirstPaintScript();
+      await expect(shown(2)).toEqual(["Designs and tools"]);
 
       await expect(
         built.getByRole("region", { name: "Designs and tools" })
