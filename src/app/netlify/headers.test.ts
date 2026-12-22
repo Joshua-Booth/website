@@ -1,8 +1,17 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import {
+  BIG_PROJECTS,
+  SMALL_PROJECTS,
+} from "@/entities/project/model/showcase";
 
 import { ALL_OFF, ALL_ON } from "@/shared/config/flags";
 
 import { netlifyHeaders } from "./headers";
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 describe("netlifyHeaders", () => {
   it("links each live page to llms.txt, and its Markdown back to it, with every flag off", () => {
@@ -61,5 +70,27 @@ describe("netlifyHeaders", () => {
 /projects/vpn.webp
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 `);
+  });
+});
+
+describe("the _headers route file", () => {
+  it("has a rule for every project's picture", async () => {
+    vi.stubEnv("SITE_FLAGS", "none");
+
+    // The folder's name has a %5F in it, so its % is escaped here
+    const { GET }: { GET: () => Promise<Response> } = await import(
+      /* @vite-ignore */ new URL(
+        "../../../app/%255Fheaders/route.ts",
+        import.meta.url
+      ).href
+    );
+
+    const paths = (await (await GET()).text()).match(/^\/projects\/.+$/gm);
+
+    const pictures = [...BIG_PROJECTS, ...SMALL_PROJECTS].map(
+      ({ picture }) => picture.src
+    );
+
+    expect(paths).toEqual(expect.arrayContaining(pictures));
   });
 });

@@ -151,7 +151,6 @@ const styles = stylex.create({
   },
 });
 
-/** The home page, from the Figma home mock. */
 export function HomePage({ flags }: { flags: SiteFlags }) {
   const writing = isLive("/writing/this-site", flags);
 

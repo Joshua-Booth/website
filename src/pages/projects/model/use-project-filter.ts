@@ -13,7 +13,7 @@ export const PROJECT_FILTERS: readonly ProjectFilter[] = [
 ];
 
 const PARAM = "show";
-const CHOSEN = "project-filter";
+const CHOSEN_EVENT = "project-filter";
 const FIRST_PAINT_ID = "project-filter-first-paint";
 
 /**
@@ -53,16 +53,16 @@ function subscribe(onChange: () => void) {
     queueMicrotask(onChange);
   };
 
-  addEventListener(CHOSEN, onChange);
+  addEventListener(CHOSEN_EVENT, onChange);
   addEventListener("popstate", onChange);
 
-  // Older browsers don't have it, and there the filter outlasts such a link
+  // Older browsers don't have this, so the header's link won't clear the filter
   if ("navigation" in window) {
     navigation.addEventListener("currententrychange", onEntryChange);
   }
 
   return () => {
-    removeEventListener(CHOSEN, onChange);
+    removeEventListener(CHOSEN_EVENT, onChange);
     removeEventListener("popstate", onChange);
 
     if ("navigation" in window) {
@@ -79,7 +79,7 @@ function chooseFilter(filter: ProjectFilter) {
 
   // Replaced, not pushed, so Back leaves the page instead of undoing filters
   history.replaceState(null, "", url);
-  dispatchEvent(new Event(CHOSEN));
+  dispatchEvent(new Event(CHOSEN_EVENT));
 }
 
 /**

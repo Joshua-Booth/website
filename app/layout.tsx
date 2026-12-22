@@ -68,7 +68,6 @@ const styles = stylex.create({
     paddingTop: 0,
     paddingBottom: "56px",
   },
-  // A hairline over the footer
   foot: {
     width: "100%",
     maxWidth: sizes.page,
