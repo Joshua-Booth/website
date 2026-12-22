@@ -6,7 +6,7 @@ import { netlifyHeaders } from "./headers";
 
 describe("netlifyHeaders", () => {
   it("links each live page to llms.txt, and its Markdown back to it, with every flag off", () => {
-    expect(netlifyHeaders(ALL_OFF)).toBe(`/
+    expect(netlifyHeaders(ALL_OFF, [])).toBe(`/
   Link: </llms.txt>; rel="describedby"
 
 /index.html
@@ -35,7 +35,7 @@ describe("netlifyHeaders", () => {
   });
 
   it("covers every live page and its Markdown with every flag on", () => {
-    expect(netlifyHeaders(ALL_ON).match(/^\S+$/gm)).toEqual([
+    expect(netlifyHeaders(ALL_ON, []).match(/^\S+$/gm)).toEqual([
       "/",
       "/index.html",
       "/index.md",
@@ -51,5 +51,15 @@ describe("netlifyHeaders", () => {
       "/llms.txt",
       "/llms-full.txt",
     ]);
+  });
+
+  it("has browsers keep each picture, by its exact name", () => {
+    expect(netlifyHeaders(ALL_OFF, ["creact.webp", "vpn.webp"]))
+      .toContain(`/projects/creact.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/projects/vpn.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+`);
   });
 });
