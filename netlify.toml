@@ -12,6 +12,13 @@ for = "/_next/static/*"
 [headers.values]
 Cache-Control = "public, max-age=31536000, immutable"
 
+# The pictures keep their names when they change, so browsers keep them for a day, then
+# show the copy they have while they check for a new one
+[[headers]]
+for = "/projects/*.webp"
+[headers.values]
+Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
 # The home screen icon is public/apple-icon.png; crawlers and audits ask for the conventional names
 [[redirects]]
 from = "/apple-touch-icon.png"
