@@ -177,7 +177,11 @@ export function BigTile({
   const { name, tag, about, links, picture, wide } = project;
 
   return (
-    <li hidden={hidden} {...stylex.props(styles.tile, wide && styles.wide)}>
+    <li
+      hidden={hidden}
+      data-kind={project.kind}
+      {...stylex.props(styles.tile, wide && styles.wide)}
+    >
       <span {...stylex.props(styles.mat)}>
         <Image
           src={picture.src}
@@ -221,7 +225,7 @@ export function SmallTile({
   const { name, when, what, code, picture } = project;
 
   return (
-    <li hidden={hidden} {...stylex.props(styles.tile)}>
+    <li hidden={hidden} data-kind={project.kind} {...stylex.props(styles.tile)}>
       <span {...stylex.props(styles.mat, styles.smallMat)}>
         <Image
           src={picture.src}
