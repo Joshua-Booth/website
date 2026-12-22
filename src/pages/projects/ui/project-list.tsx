@@ -63,7 +63,6 @@ const styles = stylex.create({
   },
 });
 
-/** Every project, big ones first, with a filter by what they are. */
 export function ProjectList() {
   const [filter, chooseFilter] = useProjectFilter();
   const shows = (kind: ProjectKind) => filter === "all" || filter === kind;

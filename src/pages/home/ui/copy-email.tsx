@@ -22,8 +22,8 @@ const styles = stylex.create({
     gridColumn: 1,
   },
   // Not display: none, so every label keeps its width in the shared cell and
-  // the button stays as wide as the longest. aria-hidden
-  // keeps them out of the button's name
+  // the button stays as wide as the longest. aria-hidden keeps them out of the
+  // button's name
   hidden: {
     visibility: "hidden",
   },

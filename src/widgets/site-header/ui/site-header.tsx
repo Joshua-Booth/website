@@ -40,7 +40,6 @@ const styles = stylex.create({
   },
 });
 
-/** The bar at the top of every page. */
 export function SiteHeader({ current }: { current?: "home" | "projects" }) {
   const home = current === "home";
 

@@ -26,7 +26,6 @@ const styles = stylex.create({
   },
 });
 
-/** The 404 page, from the Figma 404 mock (option B). */
 export function NotFoundPage() {
   return (
     <>
