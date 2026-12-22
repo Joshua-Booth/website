@@ -1,23 +1,23 @@
-# Git hooks. Each command runs on the staged files it matches, one after
-# another so no two fixers edit the same file at once, and re-stages
-# anything a fixer changed
+# Git hooks. The pre-commit commands only check. If they fixed a file with
+# unstaged changes, lefthook could put those changes back in the wrong place
 pre-commit:
+  parallel: true
   commands:
-    1_lint:
+    lint:
       glob: "*.{ts,tsx}"
       exclude:
         - "tools/oxlint/anti-slop/**"
-      run: mise exec -- oxlint --type-aware --max-warnings 0 --fix {staged_files}
-      stage_fixed: true
-    2_stylelint:
+      run: mise exec -- oxlint --type-aware --max-warnings 0 {staged_files}
+      fail_text: Run `mise run lint`, fix what's left, then stage the changes
+    stylelint:
       glob: "*.css"
-      run: mise exec -- stylelint --fix {staged_files}
-      stage_fixed: true
-    3_format:
+      run: mise exec -- stylelint {staged_files}
+      fail_text: Run `mise run stylelint`, fix what's left, then stage the changes
+    format:
       glob: "*.{ts,tsx,js,cjs,mjs,css,json,yml,yaml,md,mdx}"
-      run: mise exec -- oxfmt --no-error-on-unmatched-pattern {staged_files}
-      stage_fixed: true
-    4_spell:
+      run: mise exec -- oxfmt --check --no-error-on-unmatched-pattern {staged_files}
+      fail_text: Run `mise run format`, then stage the changes
+    spell:
       run: mise exec -- cspell --no-must-find-files {staged_files}
 
 commit-msg:
