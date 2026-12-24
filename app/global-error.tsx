@@ -10,7 +10,6 @@ import { EMAIL } from "@/shared/config/site";
 const SOFT = "light-dark(#424448, #b4b6bb)";
 
 const page = {
-  colorScheme: "light dark",
   margin: 0,
   padding: "96px 20px",
   fontFamily: "system-ui, sans-serif",
@@ -31,7 +30,7 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <html lang="en-NZ">
+    <html lang="en-NZ" style={{ colorScheme: "light dark" }}>
       <body style={page}>
         <title>Something went wrong</title>
         <main>

@@ -196,7 +196,7 @@ From `src/entities/project/ui/tiles.tsx`, with the projects in `src/entities/pro
 
 On the Projects page, the big tiles sit under a "Main projects" heading that only screen readers hear, from `src/pages/projects/ui/project-list.tsx`, using `visuallyHidden` from `src/shared/ui/visually-hidden.ts`. The page's outline then goes Projects, Main projects, Designs and tools, with no visible label over the big tiles. On the home and 404 pages, they sit under the visible Projects label.
 
-Tile pictures are exported from the Figma mats at 2x (big tiles 756px wide, small ones 570px) into `public/projects/` as WebP, one on each mat: `recipes.webp` and `recipes-dark.webp`. The dark one shows the project's own dark theme where it has one. A design that was never made for dark mode keeps its original screens, and only the mat changes, so don't repaint one. A picture that fills its tile, like Just Drive's, has square corners and no dark version, as the tile rounds it. A wide big tile keeps its height when it drops to one column and loses its sides.
+Tile pictures are exported from the Figma mats at 2x (big tiles 756px wide, small ones 570px) into `public/projects/` as WebP, one on each mat: `recipes.webp` and `recipes-dark.webp`. The dark one shows the project's own dark theme where it has one. A design that was never made for dark mode keeps its original screens, so don't repaint one. If its light picture has a panel behind the screens, like Chat's, the dark one leaves the panel out. A picture that fills its tile, like Just Drive's, has square corners and no dark version, as the tile rounds it. A wide big tile keeps its height when it drops to one column and loses its sides.
 
 ### Text links
 

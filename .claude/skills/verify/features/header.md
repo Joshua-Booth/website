@@ -1,6 +1,6 @@
 # Header and in-page links
 
-The white header has the name (except on the home page) and Projects, Work and Contact. Work and Contact go to
+The header has the name (except on the home page) and Projects, Work and Contact. Work and Contact go to
 sections of the home page.
 
 ## Sub-features
