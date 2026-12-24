@@ -1,19 +1,18 @@
 import * as stylex from "@stylexjs/stylex";
 
-// The site's one look: near-black ink on white, grey for quieter text and
-// rules
+const DARK = "@media (prefers-color-scheme: dark)";
+
 export const colors = stylex.defineVars({
-  ground: "#fff",
-  ink: "#0e0e10",
-  soft: "#424448",
-  faint: "#74767b",
-  rule: "#e4e4e7",
-  invertBg: "#0e0e10",
-  invertInk: "#fff",
+  ground: { default: "#fff", [DARK]: "#0e0e10" },
+  ink: { default: "#0e0e10", [DARK]: "#f4f4f5" },
+  soft: { default: "#424448", [DARK]: "#b4b6bb" },
+  faint: { default: "#74767b", [DARK]: "#85878d" },
+  rule: { default: "#e4e4e7", [DARK]: "#29292d" },
+  invertBg: { default: "#0e0e10", [DARK]: "#f4f4f5" },
+  invertInk: { default: "#fff", [DARK]: "#0e0e10" },
   // The ground a project's picture sits on
-  mat: "#f3f3f1",
-  // A filter chip's border at rest, a step darker than rule
-  chipBorder: "#d4d4d8",
+  mat: { default: "#f3f3f1", [DARK]: "#1c1c1f" },
+  chipBorder: { default: "#d4d4d8", [DARK]: "#3f3f45" },
 });
 
 export const fonts = stylex.defineVars({

@@ -1,4 +1,9 @@
-import type { BigProject, ShowcaseLink, SmallProject } from "../model/showcase";
+import type {
+  BigProject,
+  Picture,
+  ShowcaseLink,
+  SmallProject,
+} from "../model/showcase";
 
 import Image from "next/image";
 import type { ReactNode } from "react";
@@ -50,6 +55,9 @@ const styles = stylex.create({
   },
   smallMat: {
     borderRadius: "8px",
+  },
+  themed: {
+    display: "contents",
   },
   picture: {
     display: "block",
@@ -157,6 +165,38 @@ function OutLink({ href, label, computerOnly = false }: ShowcaseLink) {
   );
 }
 
+function TilePicture({
+  picture,
+  sizes,
+  eager = false,
+  style,
+}: {
+  picture: Picture;
+  sizes: string;
+  eager?: boolean | undefined;
+  style?: stylex.StyleXStyles;
+}) {
+  return (
+    <picture {...stylex.props(styles.themed)}>
+      {picture.dark !== undefined && (
+        <source media="(prefers-color-scheme: dark)" srcSet={picture.dark} />
+      )}
+      <Image
+        src={picture.src}
+        width={picture.width}
+        height={picture.height}
+        alt={picture.alt}
+        unoptimized
+        // Not preload, which would fetch the light picture in dark mode too
+        loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : undefined}
+        sizes={sizes}
+        {...stylex.props(styles.picture, style)}
+      />
+    </picture>
+  );
+}
+
 export function BigTiles({ children }: { children: ReactNode }) {
   return <ul {...stylex.props(styles.bigGrid)}>{children}</ul>;
 }
@@ -183,20 +223,15 @@ export function BigTile({
       {...stylex.props(styles.tile, wide && styles.wide)}
     >
       <span {...stylex.props(styles.mat)}>
-        <Image
-          src={picture.src}
-          width={picture.width}
-          height={picture.height}
-          alt={picture.alt}
-          // Already sized and compressed when exported from Figma
-          unoptimized
-          preload={eager}
+        <TilePicture
+          picture={picture}
+          eager={eager}
           sizes={
             wide
               ? "(max-width: 760px) 100vw, 790px"
               : "(max-width: 760px) 100vw, 380px"
           }
-          {...stylex.props(styles.picture, wide && styles.widePicture)}
+          style={wide && styles.widePicture}
         />
       </span>
       <div {...stylex.props(styles.head)}>
@@ -227,15 +262,7 @@ export function SmallTile({
   return (
     <li hidden={hidden} data-kind={project.kind} {...stylex.props(styles.tile)}>
       <span {...stylex.props(styles.mat, styles.smallMat)}>
-        <Image
-          src={picture.src}
-          width={picture.width}
-          height={picture.height}
-          alt={picture.alt}
-          unoptimized
-          sizes="(max-width: 760px) 50vw, 285px"
-          {...stylex.props(styles.picture)}
-        />
+        <TilePicture picture={picture} sizes="(max-width: 760px) 50vw, 285px" />
       </span>
       <div {...stylex.props(styles.head, styles.smallHead)}>
         <h3 {...stylex.props(styles.name, styles.smallName)}>{name}</h3>

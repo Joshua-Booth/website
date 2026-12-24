@@ -10,9 +10,10 @@ export interface ShowcaseLink {
   computerOnly?: boolean;
 }
 
-interface Picture {
-  /** A capture of the project on its mat, from the Figma Projects page. */
+export interface Picture {
+  /** A capture of the project, from the Figma Projects page. */
   src: `/projects/${string}.webp`;
+  dark?: `/projects/${string}-dark.webp`;
   width: number;
   height: number;
   alt: string;
@@ -43,13 +44,22 @@ export interface SmallProject {
 
 const big = (slug: string, alt: string, wide = false): Picture => ({
   src: `/projects/${slug}.webp`,
+  dark: `/projects/${slug}-dark.webp`,
   width: wide ? 1578 : 756,
+  height: 568,
+  alt,
+});
+
+const fullBleed = (slug: string, alt: string): Picture => ({
+  src: `/projects/${slug}.webp`,
+  width: 756,
   height: 568,
   alt,
 });
 
 const small = (slug: string, alt: string): Picture => ({
   src: `/projects/${slug}.webp`,
+  dark: `/projects/${slug}-dark.webp`,
   width: 570,
   height: 460,
   alt,
@@ -123,7 +133,7 @@ export const BIG_PROJECTS: readonly BigProject[] = [
     ],
     picture: big(
       "audio-devotions",
-      "Audio Devotions on two tablets, in its dark and light high contrast modes, with large Stop, Pause and Next buttons."
+      "Audio Devotions in high contrast on two screens, with large Stop, Pause and Next buttons."
     ),
   },
   {
@@ -174,7 +184,7 @@ export const BIG_PROJECTS: readonly BigProject[] = [
       { label: "Play the game", href: LINKS.justDrive, computerOnly: true },
       { label: "View the code", href: LINKS.justDriveRepo },
     ],
-    picture: big(
+    picture: fullBleed(
       "just-drive",
       "A white sports car on a city street, with the speedometer at 58 KPH."
     ),
@@ -189,7 +199,7 @@ export const BIG_PROJECTS: readonly BigProject[] = [
       { label: "Play the game", href: LINKS.extremePong, computerOnly: true },
       { label: "View the code", href: LINKS.extremePongRepo },
     ],
-    picture: big(
+    picture: fullBleed(
       "extreme-pong",
       "A game of Pong against the computer, with the high score at the top."
     ),

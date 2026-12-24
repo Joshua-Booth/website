@@ -33,7 +33,7 @@ export function ErrorPage({ retry }: { retry: () => void }) {
           so try again.
         </p>
         <div {...stylex.props(pageHead.actions, styles.row)}>
-          <button type="button" onClick={retry} {...stylex.props(button.dark)}>
+          <button type="button" onClick={retry} {...stylex.props(button.pill)}>
             Try again
           </button>
           <Link href="/" {...stylex.props(textLink.link)}>

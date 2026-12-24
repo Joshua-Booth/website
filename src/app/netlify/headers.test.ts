@@ -74,7 +74,7 @@ describe("netlifyHeaders", () => {
 });
 
 describe("the _headers route file", () => {
-  it("has a rule for every project's picture", async () => {
+  it("has a rule for every project's picture, light and dark", async () => {
     vi.stubEnv("SITE_FLAGS", "none");
 
     // The folder's name has a %5F in it, so its % is escaped here
@@ -87,8 +87,8 @@ describe("the _headers route file", () => {
 
     const paths = (await (await GET()).text()).match(/^\/projects\/.+$/gm);
 
-    const pictures = [...BIG_PROJECTS, ...SMALL_PROJECTS].map(
-      ({ picture }) => picture.src
+    const pictures = [...BIG_PROJECTS, ...SMALL_PROJECTS].flatMap(
+      ({ picture: { src, dark } }) => (dark === undefined ? [src] : [src, dark])
     );
 
     expect(paths).toEqual(expect.arrayContaining(pictures));

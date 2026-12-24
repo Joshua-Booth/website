@@ -1,6 +1,6 @@
 ---
 name: joshuabooth.nz
-description: Near-black ink on white, Archivo at medium weights, and project pictures on quiet grey mats.
+description: Near-black ink on white, or near-white on black in dark mode, Archivo at medium weights, and project pictures on quiet grey mats.
 colors:
   ground: "#fff"
   ink: "#0e0e10"
@@ -11,6 +11,15 @@ colors:
   invert-ink: "#fff"
   mat: "#f3f3f1"
   chip-border: "#d4d4d8"
+  ground-dark: "#0e0e10"
+  ink-dark: "#f4f4f5"
+  soft-dark: "#b4b6bb"
+  faint-dark: "#85878d"
+  rule-dark: "#29292d"
+  invert-bg-dark: "#f4f4f5"
+  invert-ink-dark: "#0e0e10"
+  mat-dark: "#1c1c1f"
+  chip-border-dark: "#3f3f45"
 typography:
   name:
     fontFamily: "var(--font-archivo), ui-sans-serif, system-ui, sans-serif"
@@ -63,7 +72,7 @@ spacing:
   gutter: "clamp(16px, 1.6vw, 20px)"
   page: "1200px"
 components:
-  dark-pill:
+  pill:
     backgroundColor: "{colors.invert-bg}"
     textColor: "{colors.invert-ink}"
     rounded: "{rounded.pill}"
@@ -86,26 +95,30 @@ components:
 
 Read this file before any UI, layout, styling or visible copy change on the site. Every value here is copied from the code, and each group names the file it comes from. If the code and this file disagree, the code wins, so fix this file in the same pull request.
 
-The site's job is to show the work is well made, so the site has to be well made too. The look is quiet on purpose: white, near-black type, and the work's own pictures carrying the colour.
+The site's job is to show the work is well made, so the site has to be well made too. The look is quiet on purpose: near-black type on white, or the other way round in dark mode, and the work's own pictures carrying the colour.
 
 The Figma file holds the source mocks: the home page, the Projects page, the 404 and error pages, and every tile's mat.
 
 ## Colours
 
-The site has one light look. Source: `src/shared/ui/tokens.stylex.ts` (`colors`). `src/app/styles/global.css` holds copies of `invertBg` and `invertInk` for selection and of `ink` for the focus ring, which StyleX can't target, so change a copy whenever its token changes.
+The site has one look, in light and dark. It follows the visitor's system setting, with no switch on the page. Source: `src/shared/ui/tokens.stylex.ts` (`colors`), where every token has both values, so components never ask which mode they're in.
 
-| Role         | Token                   | Value             | Where                                                       |
-| ------------ | ----------------------- | ----------------- | ----------------------------------------------------------- |
-| Canvas       | `ground`                | `#fff`            | The page, the html element and the theme colour             |
-| Text         | `ink`                   | `#0e0e10`         | Headings, names, the intro, links and focus rings           |
-| Muted text   | `soft`                  | `#424448`         | Descriptions, nav links, roles, and a dark pill's hover     |
-| Quieter text | `faint`                 | `#74767b`         | Tags, years, small tile lines, earlier roles and the footer |
-| Rule         | `rule`                  | `#e4e4e7`         | Hairlines under labels, the hero, each job and the footer   |
-| Action       | `invertBg`, `invertInk` | `#0e0e10`, `#fff` | The dark pill button and text selection                     |
-| Mat          | `mat`                   | `#f3f3f1`         | The ground a project's picture sits on                      |
-| Chip border  | `chipBorder`            | `#d4d4d8`         | A filter chip's border at rest, a step darker than `rule`   |
+Three files hold copies of tokens, so change a copy whenever its token changes: `src/app/styles/global.css` has `invertBg` and `invertInk` for selection and `ink` for the focus ring, which StyleX can't target, `app/layout.tsx` has `ground` for the theme colour, and `app/global-error.tsx` has `ground`, `ink` and `soft`, as it can't load the site's styles.
+
+| Role         | Token                   | Light             | Dark                 | Where                                                       |
+| ------------ | ----------------------- | ----------------- | -------------------- | ----------------------------------------------------------- |
+| Canvas       | `ground`                | `#fff`            | `#0e0e10`            | The page, the html element and the theme colour             |
+| Text         | `ink`                   | `#0e0e10`         | `#f4f4f5`            | Headings, names, the intro, links and focus rings           |
+| Muted text   | `soft`                  | `#424448`         | `#b4b6bb`            | Descriptions, nav links, roles, and the pill button's hover |
+| Quieter text | `faint`                 | `#74767b`         | `#85878d`            | Tags, years, small tile lines, earlier roles and the footer |
+| Rule         | `rule`                  | `#e4e4e7`         | `#29292d`            | Hairlines under labels, the hero, each job and the footer   |
+| Action       | `invertBg`, `invertInk` | `#0e0e10`, `#fff` | `#f4f4f5`, `#0e0e10` | The pill button and text selection                          |
+| Mat          | `mat`                   | `#f3f3f1`         | `#1c1c1f`            | The ground a project's picture sits on                      |
+| Chip border  | `chipBorder`            | `#d4d4d8`         | `#3f3f45`            | A filter chip's border at rest, a step stronger than `rule` |
 
 `faint` is the lightest grey of its hue that passes WCAG AA for body text on white: 4.55:1 against the 4.5:1 it needs. `soft` is dark enough, at 9.76:1, to stay a clear step above it, so an earlier role reads as quieter than the current one. Don't lighten either of them, and don't set `faint` on `mat`, where it drops to 4.09:1.
+
+In dark mode `faint` is 5.37:1 on the page and `soft` is 9.50:1, so the same step holds.
 
 **No accent.** The only colour on the site comes from the projects' own pictures. Don't add a colour that doesn't mean something.
 
@@ -128,7 +141,7 @@ Archivo is for everything, at weights 400 to 600. Source: `src/shared/ui/tokens.
 | Site name                          | 15px                      | 600      |             |                | `src/widgets/site-header/ui/site-header.tsx`    |
 | Nav, text links                    | 15px                      | 400, 500 | 1.5         |                | `site-header.tsx`, `src/shared/ui/text-link.ts` |
 | Years in the work list             | 15px                      | 400      | 1.4         |                | `home-page.tsx`                                 |
-| Dark pill button                   | 14px                      | 600      | normal      |                | `src/shared/ui/button.ts`                       |
+| Pill button                        | 14px                      | 600      | normal      |                | `src/shared/ui/button.ts`                       |
 | Filter chips                       | 14px                      | 500      | 1.2         |                | `project-list.tsx`                              |
 | Tags, small tile years and line    | 13px                      | 400      | 1.1         |                | `tiles.tsx`                                     |
 | Footer                             | 13px                      | 400      |             |                | `app/layout.tsx`                                |
@@ -183,7 +196,7 @@ From `src/entities/project/ui/tiles.tsx`, with the projects in `src/entities/pro
 
 On the Projects page, the big tiles sit under a "Main projects" heading that only screen readers hear, from `src/pages/projects/ui/project-list.tsx`, using `visuallyHidden` from `src/shared/ui/visually-hidden.ts`. The page's outline then goes Projects, Main projects, Designs and tools, with no visible label over the big tiles. On the home and 404 pages, they sit under the visible Projects label.
 
-Tile pictures are exported from the Figma mats at 2x (big tiles 756px wide, small ones 570px) into `public/projects/` as WebP. A wide big tile keeps its height when it drops to one column and loses its sides.
+Tile pictures are exported from the Figma mats at 2x (big tiles 756px wide, small ones 570px) into `public/projects/` as WebP, one on each mat: `recipes.webp` and `recipes-dark.webp`. The dark one shows the project's own dark theme where it has one. A design that was never made for dark mode keeps its original screens, and only the mat changes, so don't repaint one. A picture that fills its tile, like Just Drive's, has square corners and no dark version, as the tile rounds it. A wide big tile keeps its height when it drops to one column and loses its sides.
 
 ### Text links
 
@@ -191,7 +204,7 @@ Links keep `ink` with a 1px underline 4px below the text, which thickens to 2px 
 
 ### Buttons
 
-- **Dark pill**: the site's one action button, from `src/shared/ui/button.ts`: `invertBg` with `invertInk` text, 14px weight 600, 6px by 14px padding, lightening to `soft` on hover. Copy email on the home page and Try again on the error page both use it, so a new action button should too. Filter chips, below, are toggles and have their own look.
+- **Pill**: the site's one action button, from `src/shared/ui/button.ts`: `invertBg` with `invertInk` text, so dark on a light page and light on a dark one, 14px weight 600, 6px by 14px padding, softening to `soft` on hover. Copy email on the home page and Try again on the error page both use it, so a new action button should too. Filter chips, below, are toggles and have their own look.
 - **Copy email**: from `src/pages/home/ui/copy-email.tsx`. Every label sits in one grid cell with the inactive ones hidden, so the button stays as wide as its longest label. After a copy, "Copied" or "Selected" shows for 1600ms, from `src/pages/home/model/copy-labels.ts`, and is read out by a polite live region.
 - **Filter chips**: on the Projects page. 14px weight 500, 1px `chipBorder` border that turns `ink` on hover. A pressed chip is `ink` with `ground` text. The padding is 7px on top and 5px below, because Archivo's caps sit a pixel above the middle of the line box.
 

@@ -26,7 +26,7 @@ source code) or gets in touch by email, LinkedIn or GitHub.
 ## Positioning
 
 The work is the evidence. Joshua is a frontend engineer who designs in Figma and builds what he designs. The site
-stays quiet, white and plain so the projects' own pictures and links carry it. It's built carefully, it works without
+stays quiet and plain so the projects' own pictures and links carry it. It's built carefully, it works without
 script, and the source is public.
 
 ## Operating Context

@@ -89,7 +89,7 @@ export function CopyEmail({ addressId }: { addressId: string }) {
       <button
         type="button"
         onClick={() => void copy()}
-        {...stylex.props(button.dark, styles.copy)}
+        {...stylex.props(button.pill, styles.copy)}
       >
         {copyLabels(label).map(({ text, hidden }) => (
           <span
