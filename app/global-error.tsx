@@ -5,12 +5,11 @@ import { useEffect } from "react";
 
 import { EMAIL } from "@/shared/config/site";
 
-// Replaces the root layout, so none of the site's CSS loads here. The colours
+// Replaces the root layout, so it can't rely on the site's CSS. The colours
 // are copies of the tokens
 const SOFT = "light-dark(#424448, #b4b6bb)";
 
 const page = {
-  colorScheme: "light dark",
   margin: 0,
   padding: "96px 20px",
   fontFamily: "system-ui, sans-serif",
@@ -31,7 +30,7 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <html lang="en-NZ">
+    <html lang="en-NZ" style={{ colorScheme: "light dark" }}>
       <body style={page}>
         <title>Something went wrong</title>
         <main>
