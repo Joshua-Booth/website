@@ -101,5 +101,6 @@ No formal WCAG level has been set. Already in place:
 - Every tab stop shows a focus ring, and in-page links move focus to their target.
 - Copying the email announces itself through `aria-live`, and links that open a new tab say so.
 - Filter chips are buttons with `aria-pressed`.
+- The site follows the visitor's light or dark setting.
 - The audit (`mise run audit`) checks each page at six widths for overlaps, clipping and sideways scroll, plus links,
   keyboard focus, hover and the header's links.

@@ -23,6 +23,8 @@ Preconditions: a build, served.
   "I design and build interfaces.". `<meta name="description">` says frontend engineer.
 - Tiles: each tile's `img` has `naturalWidth > 0` after scrolling to it. Its links open in a new tab and their
   names end "(opens in a new tab)".
+- Dark mode: with `colorScheme: "dark"`, each tile's `img` has a `currentSrc` ending in `-dark.webp`, apart from
+  Just Drive's and Extreme Pong's, which have one picture for both. No light copy of the others is fetched.
 - Copy: grant `clipboard-read` and `clipboard-write`, click the button named "Copy email", then read the
   clipboard. It holds the address and the button shows "Copied".
 - Run `mise run audit` for layout, focus and hover across widths.
