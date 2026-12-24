@@ -35,7 +35,7 @@ The sitemap lists the pages this build has on. If it isn't what you built, the p
 1024, 768, 390 and 360; every link on this site answers 200 and every hash has its id; Tab reaches every control
 with a ring, on screen and uncovered; every link and button changes on hover (the current page and a chosen
 filter are exempt); the header's Projects, Work and Contact links land, and after Work or Contact the next Tab
-starts in that section.
+starts in that section. It runs in light mode only. `mise run lint:ui` checks contrast in light and dark.
 
 If Playwright's own browser isn't installed (a cloud container with a different Playwright), point the audit at one
 with `AUDIT_CHROME=/opt/pw-browsers/chromium`.
@@ -46,9 +46,10 @@ the feature files: roles, `aria-label`, `aria-current`, `aria-pressed` and ids, 
 ## Evidence
 
 - The audit's stdout, with its exit code. Exit 0 and no `FAIL` lines is a pass.
-- Full-page screenshots at 1440, 390 and 360 of every page you touched, taken with reduced motion after scrolling
-  the page once so lazy images load. Look at them; a pass from the audit doesn't prove the page looks right.
-- Keep both outside the repo or in `audit-output/`, which git ignores. Name each file with its width and page.
+- Full-page screenshots at 1440, 390 and 360 of every page you touched, in light and in dark (Playwright's
+  `colorScheme`), taken with reduced motion after scrolling the page once so lazy images load. Look at them; a pass
+  from the audit doesn't prove the page looks right.
+- Keep both outside the repo or in `audit-output/`, which git ignores. Name each file with its page, width and mode.
 
 ## Cleanup
 
