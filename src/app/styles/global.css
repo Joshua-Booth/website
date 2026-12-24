@@ -27,6 +27,17 @@
     outline-offset: 4px;
   }
 
+  @media (prefers-color-scheme: dark) {
+    ::selection {
+      background: #f4f4f5;
+      color: #0e0e10;
+    }
+
+    :focus-visible {
+      outline-color: #f4f4f5;
+    }
+  }
+
   /* A section focused by a link on the page only marks where Tab goes next */
   section[tabindex="-1"]:focus {
     outline: none;

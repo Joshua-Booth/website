@@ -29,8 +29,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fff",
-  colorScheme: "light",
+  // Copies of the ground token
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0e10" },
+  ],
+  colorScheme: "light dark",
   viewportFit: "cover",
 };
 
@@ -40,7 +44,7 @@ const BUILD_YEAR = new Date().getFullYear();
 const styles = stylex.create({
   html: {
     backgroundColor: colors.ground,
-    colorScheme: "light",
+    colorScheme: "light dark",
   },
   body: {
     margin: 0,

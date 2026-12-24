@@ -6,13 +6,16 @@ import { useEffect } from "react";
 import { EMAIL } from "@/shared/config/site";
 
 // Replaces the root layout, so it gets none of the site's styles: plain and
-// self-contained on purpose
+// self-contained on purpose. The colours are copies of the tokens
+const SOFT = "light-dark(#424448, #b4b6bb)";
+
 const page = {
+  colorScheme: "light dark",
   margin: 0,
   padding: "96px 20px",
   fontFamily: "system-ui, sans-serif",
-  color: "#0e0e10",
-  background: "#fff",
+  color: "light-dark(#0e0e10, #f4f4f5)",
+  background: "light-dark(#fff, #0e0e10)",
   maxWidth: "620px",
 } as const;
 
@@ -35,7 +38,7 @@ export default function GlobalError({
           <h1 style={{ fontSize: "40px", fontWeight: 500, margin: 0 }}>
             Something went wrong
           </h1>
-          <p style={{ fontSize: "18px", color: "#424448" }}>
+          <p style={{ fontSize: "18px", color: SOFT }}>
             This page hit an error while loading. It&apos;s most likely a
             one-off, so try again.
           </p>
@@ -45,7 +48,7 @@ export default function GlobalError({
             </button>{" "}
             <Link href="/">Go to the home page</Link>
           </p>
-          <p style={{ fontSize: "16px", color: "#424448" }}>
+          <p style={{ fontSize: "16px", color: SOFT }}>
             If it keeps happening, email me at{" "}
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
           </p>
