@@ -2,9 +2,8 @@ import * as stylex from "@stylexjs/stylex";
 
 import { colors } from "./tokens.stylex";
 
-/** The site's one action button: a pill in the page's reversed colours. */
 export const button = stylex.create({
-  dark: {
+  pill: {
     borderWidth: 0,
     borderRadius: "999px",
     paddingBlock: "6px",

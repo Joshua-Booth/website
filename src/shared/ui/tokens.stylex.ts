@@ -2,8 +2,6 @@ import * as stylex from "@stylexjs/stylex";
 
 const DARK = "@media (prefers-color-scheme: dark)";
 
-// The site's one look, in light and dark: near-black ink on white, or the
-// other way round, with grey for quieter text and rules
 export const colors = stylex.defineVars({
   ground: { default: "#fff", [DARK]: "#0e0e10" },
   ink: { default: "#0e0e10", [DARK]: "#f4f4f5" },
@@ -14,7 +12,6 @@ export const colors = stylex.defineVars({
   invertInk: { default: "#fff", [DARK]: "#0e0e10" },
   // The ground a project's picture sits on
   mat: { default: "#f3f3f1", [DARK]: "#1c1c1f" },
-  // A filter chip's border at rest, a step stronger than rule
   chipBorder: { default: "#d4d4d8", [DARK]: "#3f3f45" },
 });
 

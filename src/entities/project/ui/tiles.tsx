@@ -179,18 +179,13 @@ function TilePicture({
   return (
     <picture {...stylex.props(styles.themed)}>
       {picture.dark !== undefined && (
-        <source
-          media="(prefers-color-scheme: dark)"
-          srcSet={picture.dark}
-          type="image/webp"
-        />
+        <source media="(prefers-color-scheme: dark)" srcSet={picture.dark} />
       )}
       <Image
         src={picture.src}
         width={picture.width}
         height={picture.height}
         alt={picture.alt}
-        // Already sized and compressed when exported from Figma
         unoptimized
         // Not preload, which would fetch the light picture in dark mode too
         loading={eager ? "eager" : "lazy"}

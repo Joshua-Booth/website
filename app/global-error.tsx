@@ -5,8 +5,8 @@ import { useEffect } from "react";
 
 import { EMAIL } from "@/shared/config/site";
 
-// Replaces the root layout, so it gets none of the site's styles: plain and
-// self-contained on purpose. The colours are copies of the tokens
+// Replaces the root layout, so none of the site's CSS loads here. The colours
+// are copies of the tokens
 const SOFT = "light-dark(#424448, #b4b6bb)";
 
 const page = {
