@@ -5,7 +5,6 @@ const config: KnipConfig = {
   project: ["{app,src,scripts}/**/*.{ts,tsx,mdx}"],
   ignoreDependencies: [
     // Loaded by name from configs knip doesn't read
-    "@feature-sliced/steiger-plugin",
     "postcss",
     // Run by lefthook through mise exec, which knip doesn't parse
     "@commitlint/cli",
