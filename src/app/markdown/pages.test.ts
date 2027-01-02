@@ -102,6 +102,12 @@ describe("pageMarkdown", () => {
     await expect(pageMarkdown("/", ALL_OFF)).resolves.toBe(INDEX_OFF);
   });
 
+  it("says what each small project's picture shows in /projects.md", async () => {
+    await expect(pageMarkdown("/projects", ALL_OFF)).resolves.toContain(
+      "- **Notes** (2021): App design. A notes app's list of notes.\n"
+    );
+  });
+
   it("links the PCOS case study with every flag on", async () => {
     await expect(pageMarkdown("/", ALL_ON)).resolves.toBe(INDEX_ON);
   });
