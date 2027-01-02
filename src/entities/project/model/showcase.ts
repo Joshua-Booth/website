@@ -356,5 +356,5 @@ export function showcaseLine(project: BigProject | SmallProject): string {
   const code =
     project.code === undefined ? "" : ` [View the code](${project.code}).`;
 
-  return `**${project.name}** (${project.when}): ${project.what}.${code}`;
+  return `**${project.name}** (${project.when}): ${project.what}. ${project.picture.alt}${code}`;
 }
